@@ -1,0 +1,176 @@
+slug = "compliance-statements"
+title = "SEIS1 / EIS1 compliance statements and SEIS3 / EIS3 investor certificates"
+last_reviewed = "2026-05-09"
+summary = "After share issue, the company files a compliance statement (SEIS1 or EIS1) with HMRC. HMRC reviews and, if accepted, issues an authorisation letter, a unique investment reference, and the SEIS3/EIS3 certificates that the company then completes for each investor. Investors need the certificate to claim relief."
+when_to_use = "After issuing SEIS or EIS shares and reaching the earliest compliance trigger."
+
+headlines = [
+  "SEIS1 earliest trigger: 4 months of qualifying trade OR 70% of SEIS money spent.",
+  "EIS1 earliest trigger: 4 months of qualifying business activity.",
+  "EIS1 final filing deadline: within 2 years after end of tax year of issue, OR 2 years after end of 4-month period (later of the two).",
+  "Each share issue (each tranche/date) needs its own compliance statement.",
+  "SEIS3/EIS3 are issued by the company — but only AFTER HMRC authorises them in response to the compliance statement.",
+  "Investors can typically claim relief up to 5 years after 31 January following the tax year of investment."
+]
+
+[[citation]]
+title = "SEIS — apply to use the Seed Enterprise Investment Scheme to raise money for your company"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "EIS — apply to use the Enterprise Investment Scheme to raise money for your company"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Tax relief for investors using venture capital schemes"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+publisher = "GOV.UK"
+
+[[threshold]]
+key = "seis1_minimum_trade_months"
+value = "4 months"
+note = "Earliest SEIS1 trigger by trading"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "seis1_minimum_spend_pct"
+value = "70%"
+note = "Earliest SEIS1 trigger by deployment"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "eis1_minimum_trade_months"
+value = "4 months"
+note = "Earliest EIS1 trigger — qualifying business activity"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "eis1_filing_deadline"
+value = "2 years after end of tax year of issue OR 2 years after end of 4-month period (later)"
+note = "Statutory final deadline for EIS1"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "investor_claim_window"
+value = "5 years after 31 January following tax year of investment"
+note = "Time limit for an investor to claim Income Tax relief on the SEIS3/EIS3"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "compliance_period"
+value = "3 years"
+note = "Both company and investor must remain compliant for 3 years from issue or start of trade if later"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "compliance_breach_notification_window"
+value = "60 days"
+note = "Company must notify HMRC within 60 days if any condition fails during the compliance period"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[checklist]]
+section = "Pre-submission"
+items = [
+  "Confirm earliest trigger has been met (trade months OR % spent for SEIS)",
+  "Have all share-issue paperwork in hand (board minutes, register of members, share certs, SH01)",
+  "Have all subscription agreements signed and dated",
+  "Confirm cash was received in full before allotment",
+  "List of investors with full names, addresses, NINOs (or UTRs), and amount subscribed per share class",
+  "If advance assurance was given — note the reference and any changes since",
+  "If no advance assurance — assemble the full evidence pack (business plan, forecasts, articles, cap table, etc.)"
+]
+
+[[checklist]]
+section = "Submission"
+items = [
+  "File via online HMRC venture capital schemes service (preferred)",
+  "Reference any prior advance assurance number",
+  "One compliance statement per share issue date — never bundle different tranches",
+  "Track HMRC reference once issued"
+]
+
+[[checklist]]
+section = "Post-authorisation"
+items = [
+  "Receive HMRC authorisation letter and unique investment reference",
+  "Receive blank SEIS3/EIS3 certificate templates from HMRC",
+  "Complete one certificate per investor with HMRC's reference and the investor's subscription details",
+  "Send certificate to each investor with covering note explaining how to claim",
+  "Keep copies on the company's permanent records"
+]
+
+[[checklist]]
+section = "Ongoing during compliance period"
+items = [
+  "Monitor any changes that could breach SEIS/EIS conditions",
+  "Notify HMRC within 60 days of any breach",
+  "Keep evidence of fund deployment within 3-year (SEIS) / 2-year (EIS) windows",
+  "Avoid actions that could constitute 'value received' by investors (e.g., disproportionate dividends, share buybacks)"
+]
+
+[[trap]]
+trap = "Submitting compliance statement before trigger met"
+why = "HMRC will reject — wait until 4 months trade OR 70% spent (SEIS) / 4 months activity (EIS)."
+
+[[trap]]
+trap = "Bundling multiple share issues in one statement"
+why = "Each share issue needs its own SEIS1/EIS1 — bundling causes rejection or partial acceptance."
+
+[[trap]]
+trap = "Issuing SEIS3/EIS3 certificates before HMRC authorisation"
+why = "Investors can only claim using the certificate authorised by HMRC's letter — pre-issued ones are invalid."
+
+[[trap]]
+trap = "Forgetting to notify HMRC of breaches within 60 days"
+why = "Breach notifications drive whether reliefs are clawed back from investors — late notification can compound the issue."
+
+[[trap]]
+trap = "Missing the EIS1 statutory filing window"
+why = "Late EIS1 means investors cannot claim — the relief is lost permanently."
+
+[[timeline_rule]]
+trigger = "share_issue"
+description = "Compliance statement timeline measured from share issue date."
+[[timeline_rule.events]]
+offset_months = 4
+label = "SEIS1: earliest 4-month trade trigger / EIS1: earliest qualifying activity trigger"
+source = "GOV.UK SEIS/EIS guidance"
+[[timeline_rule.events]]
+offset_years = 2
+label = "EIS1 latest filing deadline (approximate — verify against tax year)"
+source = "GOV.UK EIS guidance"
+[[timeline_rule.events]]
+offset_years = 3
+label = "End of compliance period for company and investor"
+source = "ITA 2007"
+
+[[question_set]]
+section = "Trigger readiness"
+questions = [
+  "Has the company traded for 4+ months since the share issue?",
+  "If not, has 70% of the SEIS money been spent?",
+  "Have all conditions remained met since issue?",
+  "Have any investors received value from the company since issue (this can disqualify)?"
+]
+
+[[question_set]]
+section = "Investor information"
+questions = [
+  "Full name and address of each investor",
+  "National Insurance Number (or Unique Taxpayer Reference) for each",
+  "Date and amount of each subscription",
+  "Share class and number of shares issued",
+  "Which scheme (SEIS or EIS) for each tranche"
+]
+
+[[freshness_query]]
+query = "site:gov.uk SEIS1 EIS1 compliance statement online HMRC"
+verify = "Confirm the current online submission route and form."
+
+[[freshness_query]]
+query = "site:gov.uk EIS1 filing deadline 2 years"
+verify = "Confirm the 2-year statutory deadline structure."
+
+decision_advice = "Aim to submit SEIS1 as soon as the trigger is met — investors usually want their certificates so they can claim Income Tax relief. For EIS, file as soon as the 4-month qualifying activity threshold is met; do not push close to the 2-year deadline. Always check that no investor has received value from the company between subscription and submission — the most common cause of partial relief loss."

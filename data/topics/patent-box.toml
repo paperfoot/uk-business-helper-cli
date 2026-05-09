@@ -1,0 +1,131 @@
+slug = "patent-box"
+title = "Patent Box — 10% Corporation Tax on patent profits"
+last_reviewed = "2026-05-09"
+summary = "Patent Box gives a 10% effective Corporation Tax rate on profits attributable to qualifying patents and similar IP. Requires UK or EU patent grant, qualifying development by the company or group, and the company to elect into the regime."
+when_to_use = "Companies that own or exclusively license qualifying IP (mainly UK or EU patents) and earn profits attributable to that IP."
+
+headlines = [
+  "10% Corporation Tax rate on qualifying IP profits, vs 25% main rate.",
+  "Requires UK IPO or EPO patent grant (or specific other EEA patents). US patents alone do not qualify.",
+  "Election to enter the regime is irrevocable for that IP.",
+  "Modified nexus rules (since 2016): R&D must be done by the company or its group to maximise benefit.",
+  "Pending patent applications can accrue benefits retrospectively once granted (up to 6 years before grant).",
+  "Profit attribution uses streaming or formulaic calculation — material expert input usually needed."
+]
+
+[[citation]]
+title = "Patent Box — Corporation Tax main rate consequential amendment"
+url = "https://www.gov.uk/government/publications/patent-box-consequential-amendment-to-patent-box-deduction-formula/patent-box-corporation-tax-main-rate-consequential-amendment"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "CIRD200000 — Patent Box manual"
+url = "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird200000"
+publisher = "HMRC"
+
+[[threshold]]
+key = "patent_box_effective_ct_rate"
+value = "10%"
+note = "Effective rate on qualifying IP profits"
+authority = "https://www.gov.uk/government/publications/patent-box-consequential-amendment-to-patent-box-deduction-formula/patent-box-corporation-tax-main-rate-consequential-amendment"
+
+[[threshold]]
+key = "qualifying_ip_jurisdictions"
+value = "UK IPO, European Patent Office, certain EEA national offices"
+note = "Mostly UK and EU-style patents qualify; pure US/CN/JP patents do not"
+authority = "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird200000"
+
+[[threshold]]
+key = "pre_grant_lookback"
+value = "up to 6 years"
+note = "Profits during pending application period can be brought into Patent Box once patent is granted, up to 6 years before grant"
+authority = "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird200000"
+
+[[threshold]]
+key = "election_irrevocability_period"
+value = "5 years"
+note = "Once entered, generally must remain in for at least 5 years; opt-out has consequences"
+authority = "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird200000"
+
+[[checklist]]
+section = "Eligibility"
+items = [
+  "Company holds qualifying IP (granted UK/EU patent, supplementary protection certificate, plant variety right, regulatory data protection)",
+  "Company owns the IP or has an exclusive licence",
+  "Company performs qualifying development on the IP (or group company has and certain conditions met)",
+  "Company elects in writing to enter the regime",
+  "Company tracks income and expenses attributable to the qualifying IP separately"
+]
+
+[[checklist]]
+section = "Streaming approach"
+items = [
+  "Identify qualifying IP income (royalties, sales of products incorporating IP, IP-related services, damages, infringement income)",
+  "Allocate expenses to the qualifying IP stream",
+  "Apply the modified nexus fraction (qualifying R&D / total R&D + acquisition costs)",
+  "Apply the routine return deduction",
+  "Apply the marketing return deduction (or use small claims treatment if eligible)"
+]
+
+[[checklist]]
+section = "Documentation"
+items = [
+  "Patent grant certificates (UK IPO / EPO / EEA national office)",
+  "Evidence of qualifying development (R&D records, project plans)",
+  "Income attribution analysis (per product / per IP)",
+  "Cost attribution (direct + apportioned)",
+  "Election notice in CT600 supporting computations"
+]
+
+[[trap]]
+trap = "Relying on US-only patents"
+why = "US patents alone do not qualify; need UK IPO or EPO grant. Apply at UK IPO or via EPO/PCT designating UK."
+
+[[trap]]
+trap = "Forgetting the modified nexus fraction"
+why = "If the company acquired the IP rather than developing it, or if a connected party did the development outside the group, the nexus fraction reduces the benefit."
+
+[[trap]]
+trap = "Underestimating the calculation effort"
+why = "Patent Box calculations are complex — most companies need specialist support. Cost-benefit analysis matters for small claimants."
+
+[[trap]]
+trap = "Late election"
+why = "Election must be made in the CT return for the first period to be claimed in — can be made within 2 years of AP end."
+
+[[timeline_rule]]
+trigger = "patent_grant_date"
+description = "Key dates from patent grant."
+[[timeline_rule.events]]
+offset_years = -6
+label = "Earliest income that can be brought into Patent Box (lookback to pending period)"
+source = "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird200000"
+
+[[timeline_rule]]
+trigger = "accounting_period_end"
+description = "Filing deadlines."
+[[timeline_rule.events]]
+offset_years = 2
+label = "Latest date to make Patent Box election for that AP"
+source = "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird200000"
+
+[[question_set]]
+section = "Patent Box scoping"
+questions = [
+  "Does the company hold or licence any granted UK or EU patents?",
+  "Are there pending patent applications that could grant in the next 1-2 years?",
+  "Did the company (or its group) carry out the R&D that led to the IP?",
+  "Is income meaningfully tied to the patented invention (royalties, products, services)?",
+  "Is the expected annual benefit material enough to justify the calculation effort (often £20k+/year)?",
+  "Has the election been made or is it under consideration?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk Patent Box 10% Corporation Tax"
+verify = "Confirm Patent Box rate is 10%."
+
+[[freshness_query]]
+query = "site:gov.uk Patent Box modified nexus rules"
+verify = "Confirm nexus fraction methodology."
+
+decision_advice = "For a biotech or deep-tech company, file at UK IPO or via EPO early so a Patent Box claim becomes viable as soon as products generate revenue. Track R&D costs against specific patent families from day one — this is what enables the nexus fraction calculation later. For very small claims, the small claims treatment may simplify the calculation but caps the benefit."

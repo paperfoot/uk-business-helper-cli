@@ -1,0 +1,196 @@
+slug = "companies-house-basics"
+title = "Companies House — incorporation, filings, PSC, directors"
+last_reviewed = "2026-05-09"
+summary = "Companies House is the UK registrar. Incorporation is fast and cheap, but ongoing filings (confirmation statement, accounts, PSC, director changes, share issues) have hard deadlines and criminal/civil penalties for default."
+when_to_use = "Anything involving company incorporation, register changes, statutory filings, or director/shareholder/PSC management."
+
+headlines = [
+  "Confirmation statement is annual — must be filed within 14 days of the review period end. £34 online (£62 paper).",
+  "Annual accounts due 9 months after AP end (private), 6 months (public).",
+  "PSC change filings: 14 days internal + 14 days external.",
+  "Director appointment/resignation: file AP01/TM01 within 14 days.",
+  "SH01 (share allotment): within 1 month of allotment.",
+  "Free public API for lookups — no key required for basic data, free key for higher rate limits."
+]
+
+[[citation]]
+title = "Find and update company information"
+url = "https://www.gov.uk/government/organisations/companies-house"
+publisher = "Companies House"
+
+[[citation]]
+title = "Companies House public data API"
+url = "https://developer.company-information.service.gov.uk/"
+publisher = "Companies House"
+
+[[citation]]
+title = "Confirmation statement"
+url = "https://www.gov.uk/file-an-annual-confirmation-statement-with-companies-house"
+publisher = "GOV.UK"
+
+[[threshold]]
+key = "confirmation_statement_filing_window"
+value = "14 days"
+note = "After end of review period (annually)"
+authority = "https://www.gov.uk/file-an-annual-confirmation-statement-with-companies-house"
+
+[[threshold]]
+key = "confirmation_statement_fee_online"
+value = "£34"
+note = "Annual fee for online filing (raised from £13 in May 2024)"
+authority = "https://www.gov.uk/government/organisations/companies-house"
+
+[[threshold]]
+key = "private_co_accounts_filing_window"
+value = "9 months"
+note = "After accounting period end, for private companies"
+authority = "https://www.gov.uk/government/organisations/companies-house"
+
+[[threshold]]
+key = "first_accounts_filing_window"
+value = "21 months"
+note = "From incorporation, for first accounts of a private company"
+authority = "https://www.gov.uk/government/organisations/companies-house"
+
+[[threshold]]
+key = "director_change_filing_window"
+value = "14 days"
+note = "AP01 (appointment) / TM01 (termination) / CH01 (change of details) — file within 14 days"
+authority = "https://www.gov.uk/government/organisations/companies-house"
+
+[[threshold]]
+key = "psc_internal_register_update_window"
+value = "14 days"
+note = "Internal PSC register must be updated within 14 days of change"
+authority = "https://www.gov.uk/government/publications/guidance-to-the-people-with-significant-control-requirements-for-companies-and-limited-liability-partnerships"
+
+[[threshold]]
+key = "psc_external_filing_window"
+value = "14 days"
+note = "After internal update — file PSC01-09 with Companies House"
+authority = "https://www.gov.uk/government/publications/guidance-to-the-people-with-significant-control-requirements-for-companies-and-limited-liability-partnerships"
+
+[[threshold]]
+key = "sh01_filing_window"
+value = "1 month"
+note = "After share allotment"
+authority = "https://www.legislation.gov.uk/ukpga/2006/46/section/555"
+
+[[threshold]]
+key = "ch_api_rate_limit_unauthenticated"
+value = "600 requests / 5 minutes"
+note = "Public API rate limit — register a free API key for higher limits"
+authority = "https://developer.company-information.service.gov.uk/"
+
+[[checklist]]
+section = "Initial setup after incorporation"
+items = [
+  "Receive certificate of incorporation",
+  "Apply for Corporation Tax UTR (HMRC sends automatically; if not received within 15 working days, request online)",
+  "Apply for Companies House authentication code (sent to registered office, can take up to 10 working days)",
+  "Open a business bank account",
+  "Set up PSC and statutory registers (members, directors, secretaries, charges)",
+  "Determine accounting reference date (default: last day of month of incorporation 1 year on)"
+]
+
+[[checklist]]
+section = "Annual filings"
+items = [
+  "Confirmation statement — every 12 months",
+  "Annual accounts — within 9 months of AP end (private)",
+  "Corporation Tax return (CT600) — within 12 months of AP end (HMRC, separate from Companies House)",
+  "Corporation Tax payment — within 9 months and 1 day of AP end"
+]
+
+[[checklist]]
+section = "Event-driven filings"
+items = [
+  "AP01: Appointment of director (14 days)",
+  "TM01: Termination of director (14 days)",
+  "CH01: Change of director's details (14 days)",
+  "AD01: Change of registered office (immediate online)",
+  "SH01: Return of allotment (1 month)",
+  "SH02: Notice of consolidation/sub-division (1 month)",
+  "SH03: Return of purchase of own shares (28 days)",
+  "PSC01-09: PSC notifications (14 + 14 days)",
+  "MR01: Charge created (21 days)"
+]
+
+[[trap]]
+trap = "Late confirmation statement"
+why = "Confirmation statement is the most-missed filing — leads to strike-off threats, loss of bank account, director disqualification risk."
+
+[[trap]]
+trap = "Late accounts filing"
+why = "Automatic civil penalties: £150 (≤1m late) → £375 (1-3m) → £750 (3-6m) → £1,500 (>6m), doubled if late two years running."
+
+[[trap]]
+trap = "Forgetting to update PSC after a fundraise"
+why = "If the round crosses 25%, 50%, or 75% thresholds, PSC change forms must be filed."
+
+[[trap]]
+trap = "Treating Companies House register of members as authoritative"
+why = "It is NOT — the company's own register of members is the legal record of ownership. Companies House just gets a snapshot via SH01 and confirmation statement."
+
+[[trap]]
+trap = "Using personal address as registered office"
+why = "Made public on Companies House. Use a service address or registered office service if privacy matters."
+
+[[timeline_rule]]
+trigger = "incorporation_date"
+description = "Key dates from incorporation."
+[[timeline_rule.events]]
+offset_days = 90
+label = "Notify HMRC of trading status (within 3 months of becoming active)"
+source = "https://www.gov.uk/guidance/corporation-tax-trading-and-non-trading"
+[[timeline_rule.events]]
+offset_months = 12
+label = "First confirmation statement due (within 14 days after this)"
+source = "GOV.UK confirmation statement guidance"
+[[timeline_rule.events]]
+offset_months = 21
+label = "First accounts filing deadline (private company)"
+source = "Companies Act 2006"
+
+[[timeline_rule]]
+trigger = "accounting_period_end"
+description = "Key dates from accounting period end."
+[[timeline_rule.events]]
+offset_months = 9
+label = "Accounts filing deadline (private company)"
+source = "Companies Act 2006"
+[[timeline_rule.events]]
+offset_months = 9
+offset_days = 1
+label = "Corporation Tax payment deadline"
+source = "https://www.gov.uk/pay-corporation-tax"
+[[timeline_rule.events]]
+offset_months = 12
+label = "CT600 return filing deadline"
+source = "https://www.gov.uk/company-tax-returns"
+
+[[question_set]]
+section = "Lookup readiness"
+questions = [
+  "Is the CRN (company number) 8 digits?",
+  "Do you need officers, PSCs, charges, or filing history?",
+  "Is a free Companies House API key registered? (developer.company-information.service.gov.uk)"
+]
+
+[[question_set]]
+section = "Filing readiness"
+questions = [
+  "Is the Companies House authentication code at hand?",
+  "Are statutory registers up to date internally?",
+  "Has PSC analysis been done after the latest change in shareholdings?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk confirmation statement fee 2026"
+verify = "Confirmation statement fee was £34 from May 2024 — confirm current fee."
+
+[[freshness_query]]
+query = "site:gov.uk Companies House late accounts penalty"
+verify = "Confirm late filing penalty bands."
+
+decision_advice = "Use Companies House WebFiling for human filings, Companies House public API for lookups (free key). Calendar all annual deadlines (confirmation statement, accounts, CT600, CT payment). For startups, consider a registered office service to keep founder home addresses off the public register."

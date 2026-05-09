@@ -1,0 +1,154 @@
+slug = "fundraising"
+title = "UK startup fundraising — instruments, sequencing, paperwork"
+last_reviewed = "2026-05-09"
+summary = "Practical guide to early-stage UK fundraising: SEIS/EIS sequencing, ASA vs SAFE vs convertible note, term sheet basics, due diligence pack, and choice of platform (direct, fund, crowd, accelerator)."
+when_to_use = "Planning a fundraise, drafting a term sheet, or comparing instruments before issuing equity."
+
+headlines = [
+  "SEIS first, then EIS — never the reverse.",
+  "ASAs (Advance Subscription Agreements) are the SEIS/EIS-friendly UK pre-equity instrument; SAFEs and convertible notes typically don't qualify for SEIS/EIS.",
+  "Term sheet, then due diligence, then long-form investment agreements — don't sign LIs without legal review.",
+  "Fundraising costs are typically 5-10% of the round (legal, advisory, platform fees).",
+  "Investor expectations: SEIS/EIS advance assurance, clean cap table, recent forecasts, founder vesting."
+]
+
+[[citation]]
+title = "ASA SEIS/EIS guidance — HMRC VCM (Venture Capital Schemes Manual) ASA discussion"
+url = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual"
+publisher = "HMRC"
+
+[[citation]]
+title = "SeedLegals — Advance Subscription Agreements explained"
+url = "https://seedlegals.com"
+publisher = "SeedLegals (third-party reference, verify against HMRC manual)"
+
+[[threshold]]
+key = "asa_long_stop_max_period"
+value = "6 months"
+note = "An ASA must convert within 6 months (or be returned) to be SEIS/EIS-compatible — long-stop date triggers automatic share issue"
+authority = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual"
+
+[[threshold]]
+key = "asa_no_refund_no_interest"
+value = "required"
+note = "ASAs cannot be refundable, accrue interest, or carry investor protections that breach SEIS/EIS rules"
+authority = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual"
+
+[[checklist]]
+section = "Pre-raise readiness"
+items = [
+  "Cap table cleaned and reconciled with Companies House",
+  "Articles of association reviewed (and proposed updates if needed)",
+  "Shareholders' agreement ready (or template selected)",
+  "EMI scheme set up (so option pool is in place before round)",
+  "Founder vesting in place (often 4 years with 1-year cliff, reverse vesting on existing shares)",
+  "SEIS/EIS advance assurance lined up if applicable",
+  "Forecast model updated (3-year, monthly first 12)",
+  "Pitch deck (10-15 slides)",
+  "Use-of-funds schedule",
+  "Data room (corporate, IP, financial, technical, contracts, employees)"
+]
+
+[[checklist]]
+section = "Choice of instrument"
+items = [
+  "Equity (priced round): standard for SEIS/EIS-eligible rounds — fixed valuation, ordinary shares",
+  "ASA (Advance Subscription Agreement): SEIS/EIS-compatible bridge to next round; max 6-month long-stop",
+  "Convertible note: usually NOT SEIS/EIS-compatible (debt instrument)",
+  "SAFE: usually NOT SEIS/EIS-compatible (US-style, treated as debt-equivalent)",
+  "Loan + equity kicker: NOT SEIS/EIS-compatible"
+]
+
+[[checklist]]
+section = "Term sheet topics"
+items = [
+  "Pre/post-money valuation",
+  "Investment amount and pro-rata rights",
+  "Liquidation preference (1x non-participating standard)",
+  "Anti-dilution (broad-based weighted average is standard; full ratchet kills SEIS/EIS)",
+  "Board composition",
+  "Information rights",
+  "Drag-along / tag-along thresholds",
+  "Founder vesting and good-leaver/bad-leaver",
+  "Reserved matters (consent rights)",
+  "Conditions precedent (e.g., advance assurance, due diligence, signed customer contracts)"
+]
+
+[[checklist]]
+section = "Round closing"
+items = [
+  "Subscription agreements signed",
+  "Shareholders' agreement signed by all parties",
+  "Articles adopted (special resolution if amended)",
+  "Funds transferred to company bank account before allotment",
+  "Board meeting allots shares",
+  "Register of members updated",
+  "Share certificates prepared",
+  "SH01 filed at Companies House (within 1 month)",
+  "PSC review and filing if applicable",
+  "Investor onboarding pack sent (welcome email, certificate, info rights cadence)"
+]
+
+[[trap]]
+trap = "Using a SAFE in the UK"
+why = "SAFEs are popular in the US but are not SEIS/EIS-compatible — investors lose the relief that drives most UK angel cheques."
+
+[[trap]]
+trap = "Convertible notes for SEIS/EIS investors"
+why = "Convertible notes are debt — SEIS/EIS requires shares paid for in cash at issue."
+
+[[trap]]
+trap = "Promising guaranteed returns or buybacks to investors"
+why = "Any guarantee, redemption right, or capital protection breaches SEIS/EIS conditions."
+
+[[trap]]
+trap = "Over-promising on advance assurance timing"
+why = "HMRC service standard is 15 working days but complex cases take 40+. Don't promise investors a closing date based on assumed fast turnaround."
+
+[[trap]]
+trap = "Closing the round without signed shareholders' agreement"
+why = "Get the shareholders' agreement signed simultaneously with subscription — chasing signatures post-close is painful and creates risk."
+
+[[trap]]
+trap = "Issuing shares before money received"
+why = "SEIS/EIS requires shares paid up in cash AT issue — receive funds first, then allot."
+
+[[question_set]]
+section = "Strategy"
+questions = [
+  "How much is being raised, and over what timeframe?",
+  "SEIS only, EIS only, both, or unapproved?",
+  "What valuation is being asked? Comparable evidence?",
+  "Lead investor identified, or building a syndicate?",
+  "Direct, fund, platform, or accelerator route?",
+  "What is the use of funds and runway implication?"
+]
+
+[[question_set]]
+section = "Investor commitments"
+questions = [
+  "How many investors, and committed amounts?",
+  "Any single investor crossing 30% (SEIS/EIS connection issue)?",
+  "Are any investors directors, employees, or family members of founders?",
+  "Are any subscribing through a company, fund, nominee, or trust?",
+  "Will UK angels expect SEIS/EIS advance assurance before signing?"
+]
+
+[[question_set]]
+section = "Documents"
+questions = [
+  "Do articles need amendment for the round?",
+  "Is there a shareholders' agreement or is a new one being drafted?",
+  "Are subscription agreements aligned to the term sheet?",
+  "Is the data room organised and access-controlled?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk ASA advance subscription agreement SEIS EIS"
+verify = "Confirm ASA rules for SEIS/EIS compatibility."
+
+[[freshness_query]]
+query = "site:gov.uk SEIS EIS connected investor 30%"
+verify = "Confirm the >30% connection rule."
+
+decision_advice = "For a first round: SEIS-eligible priced equity round with advance assurance is the cleanest path for UK angels. Use an ASA only as a bridge — never as the primary structure. Avoid SAFE/convertible note unless the round explicitly excludes SEIS/EIS investors. Use a platform (SeedLegals, Vestd, Capdesk) to enforce paperwork order and cap-table integrity from day one."

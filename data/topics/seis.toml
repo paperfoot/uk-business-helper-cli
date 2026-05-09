@@ -1,0 +1,338 @@
+slug = "seis"
+title = "Seed Enterprise Investment Scheme (SEIS)"
+last_reviewed = "2026-05-09"
+summary = "SEIS gives investors generous Income Tax and CGT reliefs for backing very early-stage UK companies. The company route is: confirm eligibility, get advance assurance, issue shares, file SH01, wait until 4 months of trade or 70% of money spent, submit SEIS1, then issue SEIS3 certificates to investors after HMRC authorises them."
+when_to_use = "First external equity round in a young UK company that has not previously taken EIS or VCT money."
+
+headlines = [
+  "SEIS must come before EIS. Once EIS shares are issued the company cannot later issue SEIS shares.",
+  "Total qualifying SEIS investment per company is capped at £250,000 (lifetime).",
+  "Money raised must be spent within 3 years on a qualifying trade, preparing for one, or qualifying R&D.",
+  "Advance assurance is optional but most investors expect it before subscribing.",
+  "SEIS3 certificates are only authorised by HMRC after SEIS1 compliance is accepted — never issue them earlier.",
+  "A founder/director with >30% holdings cannot personally claim SEIS Income Tax relief on their own shares (connection rule)."
+]
+
+[[citation]]
+title = "Apply to use the Seed Enterprise Investment Scheme to raise money for your company"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Apply for advance assurance on a venture capital scheme"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-advance-assurance"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Tax relief for investors using venture capital schemes"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Use a venture capital scheme to raise money for your company"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-raise-money-by-offering-tax-reliefs-to-investors"
+publisher = "GOV.UK"
+
+[[threshold]]
+key = "company_funding_cap"
+value = "£250,000"
+note = "Lifetime total SEIS investment per company"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "gross_assets_at_share_issue"
+value = "£350,000"
+note = "Gross assets must not exceed this immediately before the SEIS share issue"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "max_full_time_equivalent_employees"
+value = "fewer than 25"
+note = "FTE employees at the time of the SEIS share issue"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "trade_age_limit"
+value = "3 years"
+note = "The qualifying trade must not have been carried on (by the company or anyone transferring it in) for more than 3 years"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "fund_deployment_window"
+value = "3 years"
+note = "Money must be spent on a qualifying purpose within 3 years of the share issue"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "investor_individual_annual_limit"
+value = "£200,000"
+note = "Per-investor SEIS Income Tax relief subscription cap per tax year (cross-check current HMRC guidance — increased from £100k in April 2023)"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "investor_connection_threshold"
+value = "30%"
+note = "Investors holding more than 30% of share capital, voting rights, assets on winding up, or certain loan capital are 'connected' and cannot claim Income Tax relief"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "excluded_activity_limit"
+value = "≤ 20%"
+note = "Excluded activities (financial services, property development, leasing, banking, insurance, legal services, certain energy, etc.) must not exceed 20% of the trade"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "compliance_holding_period"
+value = "3 years"
+note = "Investor must hold shares (and company must remain compliant) for at least 3 years from issue or commencement of trade if later"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "compliance_breach_notification_window"
+value = "60 days"
+note = "Company must notify HMRC within 60 days if any condition stops being met during the compliance period"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "seis1_minimum_spend_trigger"
+value = "70%"
+note = "Earliest SEIS1 trigger: 4 months of qualifying trade OR 70% of money raised has been spent"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "seis1_minimum_trade_period"
+value = "4 months"
+note = "Earliest SEIS1 alternative trigger"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme"
+
+[[threshold]]
+key = "hmrc_response_target_standard"
+value = "15 working days"
+note = "HMRC stated target for most advance assurance and compliance statement responses"
+authority = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60170"
+
+[[threshold]]
+key = "hmrc_response_target_complex"
+value = "40 working days"
+note = "HMRC stated target for more complex cases"
+authority = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60170"
+
+[[checklist]]
+section = "Eligibility — company"
+items = [
+  "Established in the UK",
+  "Unquoted (no shares listed on a recognised stock exchange)",
+  "Not controlled by another company",
+  "Has no qualifying subsidiaries that breach the rules",
+  "Gross assets ≤ £350,000 immediately before share issue",
+  "Fewer than 25 FTE employees at share issue",
+  "Has not previously received EIS or VCT investment",
+  "Trade has been carried on for ≤ 3 years (by company or anyone transferring trade in)",
+  "Excluded activities < 20% of the trade",
+  "No risk-reducing arrangements (guarantees, buybacks, exit guarantees, capital protection, tax avoidance)",
+  "Has a Corporation Tax UTR"
+]
+
+[[checklist]]
+section = "Eligibility — shares"
+items = [
+  "Newly issued",
+  "Paid up in full at the time of issue",
+  "Paid for in cash only",
+  "Full-risk ordinary shares",
+  "Not redeemable",
+  "No special rights to assets",
+  "No put options, buyback, reciprocal arrangements, or guarantees attached"
+]
+
+[[checklist]]
+section = "Advance assurance pack"
+items = [
+  "Business plan or pitch deck",
+  "Financial forecasts",
+  "Use-of-funds schedule",
+  "Explanation of qualifying trade (and any R&D activity)",
+  "Risk-to-capital explanation",
+  "Current articles of association",
+  "Any proposed new articles",
+  "Register of members / cap table",
+  "Draft subscription agreement",
+  "Draft shareholders' agreement (if any)",
+  "Any side letters or investor rights documents",
+  "Details of prior investments, loans, grants, subsidies, state aid",
+  "Names, addresses, expected investment amounts of prospective investors (or qualifying intermediary evidence)",
+  "Agent authority letter signed by director, dated within 3 months (if submitting as agent)"
+]
+
+[[checklist]]
+section = "Closing the round"
+items = [
+  "Board resolution approving allotment",
+  "Investor subscription agreements signed",
+  "Cash received in company bank account",
+  "Shares allotted",
+  "Register of members updated",
+  "Share certificates prepared (within 2 months of allotment)",
+  "SH01 filed at Companies House (within 1 month of allotment)",
+  "PSC register reviewed and updated if control thresholds crossed"
+]
+
+[[checklist]]
+section = "SEIS1 compliance statement"
+items = [
+  "Either 4 months of qualifying trade have elapsed, OR 70% of SEIS money has been spent",
+  "Each share issue has its own SEIS1 (do not bundle)",
+  "If advance assurance was obtained: explain any changes since",
+  "If no advance assurance: provide the full evidence pack",
+  "Wait for HMRC authorisation letter, unique investment reference, and SEIS3 certificates",
+  "Issue SEIS3 certificates to investors only after HMRC authorisation"
+]
+
+[[trap]]
+trap = "Issuing EIS shares before SEIS shares"
+why = "HMRC explicitly states once EIS is issued the company cannot later issue SEIS — this is irreversible."
+
+[[trap]]
+trap = "Using redeemable, preference, or risk-reducing shares"
+why = "SEIS requires full-risk ordinary shares; preference, redeemable, or guaranteed-return shares disqualify the issue."
+
+[[trap]]
+trap = "Submitting SEIS1 too early"
+why = "SEIS1 cannot be submitted until 4 months of qualifying trade OR 70% of funds spent — early submission will be rejected."
+
+[[trap]]
+trap = "Issuing SEIS3 certificates before HMRC authorisation"
+why = "SEIS3 must be issued from the certificates HMRC sends with the authorisation letter — pre-issuing is invalid."
+
+[[trap]]
+trap = "Founder claiming SEIS relief on own shares while holding >30%"
+why = "The connected investor rule blocks Income Tax relief at the >30% threshold (capital, votes, or assets)."
+
+[[trap]]
+trap = "Changing share terms or use-of-funds after advance assurance"
+why = "Material changes can invalidate the assurance — re-confirm with HMRC."
+
+[[trap]]
+trap = "Spending SEIS money on acquiring another business"
+why = "Funds must be used on the qualifying trade, preparing for it, or qualifying R&D — acquisitions don't qualify."
+
+[[timeline_rule]]
+trigger = "share_issue"
+description = "Key dates measured from the SEIS share issue date."
+[[timeline_rule.events]]
+offset_days = 30
+label = "Last day to file SH01 (return of allotment) at Companies House"
+source = "Companies Act 2006 s.555"
+[[timeline_rule.events]]
+offset_days = 60
+label = "Last day to deliver share certificates to subscribers"
+source = "Companies Act 2006 s.769"
+[[timeline_rule.events]]
+offset_months = 4
+label = "Earliest SEIS1 submission date (4-month trade alternative)"
+source = "ITA 2007 part 5A / VCM60000"
+[[timeline_rule.events]]
+offset_years = 3
+label = "End of compliance period (investor must hold shares; company must remain compliant)"
+source = "ITA 2007 part 5A"
+[[timeline_rule.events]]
+offset_years = 3
+label = "Deadline to spend the SEIS money on qualifying purpose"
+source = "GOV.UK SEIS guidance"
+
+[[question_set]]
+section = "Company admin"
+questions = [
+  "Has the company received its Corporation Tax UTR?",
+  "Is the Companies House authentication code in hand?",
+  "Has the company registered for Corporation Tax?",
+  "Is the company trading or pre-trading/R&D only?",
+  "Is there a business bank account?",
+  "Can the director sign an HMRC agent authority letter dated within 3 months?"
+]
+
+[[question_set]]
+section = "Cap table and documents"
+questions = [
+  "Who currently owns the issued shares?",
+  "Are there any options, warrants, convertible notes, ASAs, SAFEs, loan notes, or side letters?",
+  "Is there a current register of members?",
+  "Are model articles still in place or are amended articles being adopted?",
+  "Are there any subsidiaries, parents, partnerships, or JVs?"
+]
+
+[[question_set]]
+section = "Trade and R&D"
+questions = [
+  "What exactly will the company do (in plain English)?",
+  "Has any similar trade already been carried on by the founder or another company?",
+  "Has any trade or IP been transferred into the company?",
+  "When was the first commercial sale (if any)?",
+  "Has the company invoiced anyone yet?",
+  "Is the company doing R&D expected to lead to a qualifying trade?",
+  "Who owns the IP — founder, university, collaborator, third party?",
+  "Will more than 20% of revenue or activity involve excluded activities?"
+]
+
+[[question_set]]
+section = "Assets, employees, prior funding"
+questions = [
+  "What are the current gross assets?",
+  "How much cash is in the bank?",
+  "Has the company received grants, subsidies, de minimis state aid, Innovate UK funding, or founder loans?",
+  "Has it received any prior SEIS, EIS, VCT, or SITR investment?",
+  "How many directors and employees are there?",
+  "How many FTE employees will there be at share issue?"
+]
+
+[[question_set]]
+section = "The fundraise"
+questions = [
+  "How much is being raised under SEIS?",
+  "Is the full £250,000 cap being used?",
+  "Will there be a later EIS round?",
+  "What valuation and share price?",
+  "What share class — ordinary, full-risk, non-redeemable, fully paid in cash?",
+  "Are there liquidation preferences, guaranteed exits, buyback rights, anti-dilution rights, or side letters?",
+  "Direct from angels, fund, platform, or accelerator?"
+]
+
+[[question_set]]
+section = "Investors"
+questions = [
+  "Names and addresses of prospective investors?",
+  "Amount each investor expects to subscribe?",
+  "Are any investors directors, employees, founders, family, or associates of the founder?",
+  "Will any investor own >30% after the round?",
+  "Has any investor received value from the company?",
+  "Are any subscribing through a company, nominee, partnership, trust, or fund?",
+  "Are the investors UK taxpayers expecting SEIS Income Tax relief?"
+]
+
+[[question_set]]
+section = "Use of funds"
+questions = [
+  "Exact use-of-funds budget?",
+  "Spend split: R&D, salaries, contractors, lab work, equipment, regulatory, IP, software, marketing, overhead?",
+  "Spend timing across 3 years?",
+  "Can 70% be spent quickly to trigger earlier SEIS1?",
+  "Will any money repay loans, buy shares, acquire another business, or return value to founders/investors?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk SEIS company funding limit £250,000"
+verify = "Confirm the SEIS company cap has not changed."
+
+[[freshness_query]]
+query = "site:gov.uk SEIS gross assets limit"
+verify = "Confirm the £350,000 gross assets ceiling at share issue."
+
+[[freshness_query]]
+query = "site:gov.uk SEIS investor annual relief limit"
+verify = "Confirm the per-investor annual subscription limit (was £100k pre-Apr-2023, then £200k)."
+
+[[freshness_query]]
+query = "site:gov.uk SEIS advance assurance HMRC response time"
+verify = "Confirm HMRC service standards have not changed."
+
+decision_advice = "If the company is young, pre-revenue or low revenue, has no prior EIS/VCT, and the founder wants to raise from external angels: SEIS first is almost always correct. If the founder personally holds >30% and is the only proposed investor, SEIS does NOT give them Income Tax relief — recommend external angel investors instead."

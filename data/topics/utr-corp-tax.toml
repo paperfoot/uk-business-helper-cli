@@ -1,0 +1,175 @@
+slug = "utr-corp-tax"
+title = "Corporation Tax UTR and HMRC registration"
+last_reviewed = "2026-05-09"
+summary = "Every UK limited company has a Corporation Tax UTR (10-digit) issued by HMRC after incorporation. The company must notify HMRC of trading within 3 months of becoming active, file CT600 within 12 months of AP end, and pay Corporation Tax within 9 months and 1 day of AP end."
+when_to_use = "After incorporating a company, before first activities, or any time CT registration / filings are involved."
+
+headlines = [
+  "UTR is automatic — HMRC posts it to the registered office within ~15 working days of incorporation.",
+  "If UTR not received within 15 working days, request online via GOV.UK.",
+  "Notify HMRC within 3 months of becoming active for Corporation Tax.",
+  "CT600 due within 12 months of AP end.",
+  "CT payment due within 9 months and 1 day of AP end (i.e., before CT600).",
+  "From April 2024 large-company quarterly instalment thresholds and rules apply at higher profit levels."
+]
+
+[[citation]]
+title = "Corporation Tax: trading and non-trading"
+url = "https://www.gov.uk/guidance/corporation-tax-trading-and-non-trading"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Pay your Corporation Tax bill"
+url = "https://www.gov.uk/pay-corporation-tax"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Corporation Tax: returns"
+url = "https://www.gov.uk/company-tax-returns"
+publisher = "GOV.UK"
+
+[[threshold]]
+key = "active_notification_window"
+value = "3 months"
+note = "From the date the company becomes active for Corporation Tax purposes"
+authority = "https://www.gov.uk/guidance/corporation-tax-trading-and-non-trading"
+
+[[threshold]]
+key = "ct600_filing_window"
+value = "12 months"
+note = "After end of accounting period"
+authority = "https://www.gov.uk/company-tax-returns"
+
+[[threshold]]
+key = "ct_payment_window"
+value = "9 months and 1 day"
+note = "After end of accounting period (small companies, normal timetable)"
+authority = "https://www.gov.uk/pay-corporation-tax"
+
+[[threshold]]
+key = "ct_main_rate"
+value = "25%"
+note = "Main rate of Corporation Tax for profits over £250,000 (FY2023 onward)"
+authority = "https://www.gov.uk/government/publications/corporate-tax-and-financial-services-rates-charges-and-allowances-2024-to-2025"
+
+[[threshold]]
+key = "ct_small_profits_rate"
+value = "19%"
+note = "Small profits rate for profits up to £50,000"
+authority = "https://www.gov.uk/government/publications/corporate-tax-and-financial-services-rates-charges-and-allowances-2024-to-2025"
+
+[[threshold]]
+key = "ct_marginal_relief_band"
+value = "£50,000 — £250,000"
+note = "Marginal relief tapers between small profits rate and main rate"
+authority = "https://www.gov.uk/government/publications/corporate-tax-and-financial-services-rates-charges-and-allowances-2024-to-2025"
+
+[[threshold]]
+key = "qip_main_threshold"
+value = "£1,500,000"
+note = "Quarterly instalment payments required where profits exceed this (single-company threshold; reduced for groups)"
+authority = "https://www.gov.uk/guidance/corporation-tax-instalment-payments"
+
+[[threshold]]
+key = "qip_very_large_threshold"
+value = "£20,000,000"
+note = "'Very large' company instalment regime threshold"
+authority = "https://www.gov.uk/guidance/corporation-tax-instalment-payments"
+
+[[checklist]]
+section = "After incorporation"
+items = [
+  "Wait for UTR letter at registered office (~15 working days)",
+  "If not received, request UTR online via GOV.UK",
+  "Decide accounting reference date (default: last day of incorporation month, 1 year on — can be shortened/extended within rules)",
+  "Set up CT online services (Government Gateway sign-in for the company)",
+  "Register the company for Corporation Tax (often automatic if active)"
+]
+
+[[checklist]]
+section = "When the company becomes active"
+items = [
+  "Notify HMRC within 3 months of activity (online or by post)",
+  "Confirm trading start date for CT purposes",
+  "Set up bookkeeping that supports CT600 (revenue, expenses, R&D capture, capital allowances)"
+]
+
+[[checklist]]
+section = "Each accounting period"
+items = [
+  "Pay Corporation Tax within 9 months + 1 day of AP end",
+  "File CT600 within 12 months of AP end",
+  "Submit accompanying iXBRL accounts and tax computations",
+  "Claim R&D, capital allowances, group relief, losses brought forward as applicable",
+  "Notify HMRC of any chargeable gains"
+]
+
+[[trap]]
+trap = "Forgetting that CT payment is BEFORE CT filing"
+why = "Payment is due 9m+1d after AP end; return is due 12m after AP end. Missing the payment date triggers HMRC interest charges even if return is filed on time."
+
+[[trap]]
+trap = "Treating dormant period as active"
+why = "If genuinely dormant, file dormant-company accounts and confirm with HMRC — can avoid CT600 obligation for dormant periods."
+
+[[trap]]
+trap = "Missing the 3-month active notification"
+why = "HMRC can charge penalties and interest for late notification — especially if there is unpaid tax."
+
+[[trap]]
+trap = "Mismatching CT period and accounts period"
+why = "An accounting period for CT purposes cannot exceed 12 months; a long accounts period creates two CT periods. Plan AP end carefully."
+
+[[timeline_rule]]
+trigger = "incorporation_date"
+description = "Key dates from incorporation."
+[[timeline_rule.events]]
+offset_days = 15
+label = "UTR letter expected (working days)"
+source = "https://www.gov.uk/guidance/corporation-tax-trading-and-non-trading"
+[[timeline_rule.events]]
+offset_months = 3
+label = "Active notification deadline (if active before this)"
+source = "https://www.gov.uk/guidance/corporation-tax-trading-and-non-trading"
+
+[[timeline_rule]]
+trigger = "accounting_period_end"
+description = "Key Corporation Tax dates."
+[[timeline_rule.events]]
+offset_months = 9
+offset_days = 1
+label = "Corporation Tax payment deadline"
+source = "https://www.gov.uk/pay-corporation-tax"
+[[timeline_rule.events]]
+offset_months = 12
+label = "CT600 filing deadline"
+source = "https://www.gov.uk/company-tax-returns"
+
+[[question_set]]
+section = "Initial setup"
+questions = [
+  "Has the UTR been received?",
+  "Is there a Government Gateway sign-in for the company?",
+  "Is the company genuinely active or still pre-trading/dormant?",
+  "What is the accounting reference date?",
+  "Will profits in the first 12 months exceed £50k? £250k? £1.5m?"
+]
+
+[[question_set]]
+section = "Year-end readiness"
+questions = [
+  "Are the annual accounts being prepared by an accountant or in-house?",
+  "Are R&D claims being made? (If yes, see rd-tax-relief topic)",
+  "Are capital allowances being claimed?",
+  "Are there losses to carry forward, sideways, or back?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk Corporation Tax small profits rate £50,000"
+verify = "Confirm CT rate bands."
+
+[[freshness_query]]
+query = "site:gov.uk Corporation Tax payment deadline 9 months and 1 day"
+verify = "Confirm payment timing rule."
+
+decision_advice = "Set diary reminders for: UTR receipt (15 wd), active notification (3m), CT payment (9m+1d after AP end), CT600 (12m after AP end). For startups, the small profits rate (19%) applies up to £50k of profit — model whether early R&D losses make rate moot. Consider extending the first accounting period to align with calendar/financial year for cleaner reporting."

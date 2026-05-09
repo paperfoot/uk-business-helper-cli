@@ -1,0 +1,177 @@
+slug = "rd-tax-relief"
+title = "R&D Tax Relief (merged RDEC + ERIS)"
+last_reviewed = "2026-05-09"
+summary = "For accounting periods beginning on or after 1 April 2024, the merged R&D expenditure credit (RDEC) and Enhanced R&D Intensive Support (ERIS) replace the old SME and large-company schemes. Loss-making R&D-intensive SMEs (≥30% R&D intensity) get the more generous ERIS route."
+when_to_use = "Any UK company spending on activities that seek an advance in science or technology by resolving scientific or technological uncertainty."
+
+headlines = [
+  "Two routes from APs starting on/after 1 Apr 2024: merged RDEC (default) and ERIS (loss-making R&D-intensive SMEs).",
+  "Merged RDEC headline credit is 20% (taxable, so net ~15% depending on CT rate).",
+  "ERIS gives loss-making R&D-intensive SMEs an enhanced deduction of 86% plus 14.5% payable credit on losses.",
+  "R&D intensity threshold for ERIS is 30% of total relevant expenditure.",
+  "Claim notification (CT600L + Additional Information Form) is mandatory; first-time claimants must pre-notify HMRC within 6 months of the period end.",
+  "Subcontracted R&D rules changed — now the principal (the one deciding to do the R&D) usually claims, not the subcontractor."
+]
+
+[[citation]]
+title = "Claiming Research and Development (R&D) tax relief"
+url = "https://www.gov.uk/government/collections/research-and-development-rd-tax-relief"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Research and Development (R&D) tax relief: introduction"
+url = "https://www.gov.uk/guidance/corporation-tax-research-and-development-rd-relief"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Submit detailed information before you claim Research and Development (R&D) tax relief"
+url = "https://www.gov.uk/guidance/submit-detailed-information-before-you-claim-research-and-development-rd-tax-relief"
+publisher = "GOV.UK"
+
+[[threshold]]
+key = "rd_intensity_threshold_eris"
+value = "30%"
+note = "R&D expenditure as a % of total relevant expenditure to qualify as R&D intensive (ERIS) — was 40% before 1 Apr 2024"
+authority = "https://www.gov.uk/government/collections/research-and-development-rd-tax-relief"
+
+[[threshold]]
+key = "merged_rdec_credit_rate"
+value = "20%"
+note = "Above-the-line credit — taxable income"
+authority = "https://www.gov.uk/government/collections/research-and-development-rd-tax-relief"
+
+[[threshold]]
+key = "eris_enhanced_deduction"
+value = "86%"
+note = "Additional deduction on top of normal expenditure deduction (so 186% effective)"
+authority = "https://www.gov.uk/government/collections/research-and-development-rd-tax-relief"
+
+[[threshold]]
+key = "eris_payable_credit_rate"
+value = "14.5%"
+note = "On surrenderable losses for loss-making R&D-intensive SMEs"
+authority = "https://www.gov.uk/government/collections/research-and-development-rd-tax-relief"
+
+[[threshold]]
+key = "claim_notification_window"
+value = "6 months after period end"
+note = "First-time claimants and those who have not claimed in last 3 years must pre-notify HMRC"
+authority = "https://www.gov.uk/guidance/submit-detailed-information-before-you-claim-research-and-development-rd-tax-relief"
+
+[[threshold]]
+key = "claim_amendment_window"
+value = "2 years"
+note = "From end of accounting period to amend a CT return and add an R&D claim"
+authority = "https://www.gov.uk/government/collections/research-and-development-rd-tax-relief"
+
+[[checklist]]
+section = "Qualifying R&D project test"
+items = [
+  "Project seeks an advance in science or technology",
+  "Advance is in the field, not just for the company",
+  "Resolves scientific or technological uncertainty",
+  "A competent professional couldn't readily deduce the solution",
+  "Failed projects also count if they were genuinely R&D"
+]
+
+[[checklist]]
+section = "Qualifying expenditure categories"
+items = [
+  "Staff costs (gross salary, employer NI, employer pension, reimbursed expenses)",
+  "Externally provided workers (EPWs) — typically 65% allowable",
+  "Subcontractor costs (rules changed — principal claims unless subcontractor decided independently)",
+  "Software and data licences",
+  "Cloud computing costs (post-1 Apr 2023)",
+  "Consumables (heat, light, power, materials transformed in R&D)",
+  "Payments to clinical trial volunteers",
+  "Contributions to independent research (RDEC route only)"
+]
+
+[[checklist]]
+section = "Documentation to keep"
+items = [
+  "Technical narrative — what advance was sought, what uncertainty existed, why a competent professional could not readily resolve it",
+  "Project plans, lab notebooks, design docs, source repos",
+  "Time tracking for staff on R&D vs non-R&D",
+  "Failed approaches and why they failed",
+  "Contracts with subcontractors and EPWs",
+  "Cost ledgers tagged to R&D projects"
+]
+
+[[checklist]]
+section = "Filing"
+items = [
+  "Claim Notification Form filed within 6 months of AP end (if first-time or 3-year gap)",
+  "Additional Information Form submitted online before or with the CT600",
+  "CT600 with R&D pages (CT600L for credits)",
+  "Within 2-year amendment window of AP end"
+]
+
+[[trap]]
+trap = "Skipping the Claim Notification Form"
+why = "Mandatory for first-time claimants and those with 3-year gaps — claim is invalid without it."
+
+[[trap]]
+trap = "Treating routine engineering as R&D"
+why = "Incremental product improvement using known techniques is not R&D — must be uncertainty in the field."
+
+[[trap]]
+trap = "Subcontractor/principal confusion"
+why = "Post-1 Apr 2024 rules: the company that decided to do the R&D and bore the risk usually claims; document who made the call."
+
+[[trap]]
+trap = "Counting non-qualifying overheads"
+why = "Rent, capital expenditure (except certain plant), and most marketing/sales costs do not qualify."
+
+[[trap]]
+trap = "Missing the R&D intensity test for ERIS"
+why = "If R&D intensity drops below 30%, the company falls back to merged RDEC for that year."
+
+[[timeline_rule]]
+trigger = "accounting_period_end"
+description = "Key R&D dates measured from the end of the accounting period."
+[[timeline_rule.events]]
+offset_months = 6
+label = "Deadline for Claim Notification Form (first-time or 3-year-gap claimants)"
+source = "GOV.UK R&D guidance"
+[[timeline_rule.events]]
+offset_years = 2
+label = "Deadline to amend CT600 and submit/amend R&D claim"
+source = "FA 1998 sch 18 para 15"
+
+[[question_set]]
+section = "Initial R&D scoping"
+questions = [
+  "What scientific or technological advance is being sought?",
+  "What uncertainty exists that a competent professional cannot readily resolve?",
+  "Is this the first R&D claim by the company?",
+  "Has there been a 3-year gap since the last claim?",
+  "What is the R&D intensity (R&D spend / total relevant expenditure)?",
+  "Is the company loss-making for tax purposes?",
+  "Who decides which R&D to undertake — the company or its customer?",
+  "Are subcontractors or externally provided workers used? If so, who bears the technical risk?"
+]
+
+[[question_set]]
+section = "Cost capture readiness"
+questions = [
+  "Is there time tracking for staff on R&D activities?",
+  "Are project costs tagged in the accounting system?",
+  "Are cloud/software costs recorded with allocation to R&D?",
+  "Are subcontractor invoices linked to specific R&D projects?",
+  "Is there a technical narrative being written contemporaneously?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk R&D tax relief intensity threshold 30%"
+verify = "Confirm ERIS intensity threshold."
+
+[[freshness_query]]
+query = "site:gov.uk merged R&D expenditure credit rate 20%"
+verify = "Confirm merged RDEC headline rate."
+
+[[freshness_query]]
+query = "site:gov.uk R&D claim notification form deadline"
+verify = "Confirm pre-notification timing rules."
+
+decision_advice = "If the company is loss-making and R&D ≥ 30% of total expenditure, ERIS is materially better than merged RDEC. If the company is profitable or below the 30% intensity bar, claim under merged RDEC. Either way, lock in contemporaneous technical narratives — HMRC enquiries are now common and weak narratives are the #1 reason for claim reduction."

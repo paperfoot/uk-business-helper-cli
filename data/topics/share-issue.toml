@@ -1,0 +1,168 @@
+slug = "share-issue"
+title = "Issuing shares — Companies Act paperwork"
+last_reviewed = "2026-05-09"
+summary = "The procedural side of any share issue (whether SEIS, EIS, or unapproved): board resolutions, subscription, allotment, register of members, share certificates, SH01 return at Companies House, PSC review."
+when_to_use = "Any new equity issue from the company."
+
+headlines = [
+  "SH01 (return of allotment) must be filed at Companies House within 1 month of allotment.",
+  "Share certificates must be ready for delivery within 2 months of allotment.",
+  "Update the register of members — this is the legal record of ownership, not Companies House.",
+  "Re-check the PSC register and file PSC change forms (PSC01-09) if control crosses thresholds.",
+  "Stamp duty may apply on transfers but new issues are exempt."
+]
+
+[[citation]]
+title = "Companies Act 2006 — Section 555 (return of allotment)"
+url = "https://www.legislation.gov.uk/ukpga/2006/46/section/555"
+publisher = "Legislation.gov.uk"
+
+[[citation]]
+title = "Filing your annual share return (SH01)"
+url = "https://www.gov.uk/file-changes-to-a-company-with-companies-house"
+publisher = "GOV.UK / Companies House"
+
+[[citation]]
+title = "Companies House: People with significant control"
+url = "https://www.gov.uk/government/publications/guidance-to-the-people-with-significant-control-requirements-for-companies-and-limited-liability-partnerships"
+publisher = "Companies House"
+
+[[threshold]]
+key = "sh01_filing_deadline"
+value = "1 month"
+note = "From the date of allotment"
+authority = "https://www.legislation.gov.uk/ukpga/2006/46/section/555"
+
+[[threshold]]
+key = "share_certificate_delivery_deadline"
+value = "2 months"
+note = "From allotment, share certificates must be ready for delivery"
+authority = "https://www.legislation.gov.uk/ukpga/2006/46/section/769"
+
+[[threshold]]
+key = "psc_25_percent_threshold_lower"
+value = "more than 25%"
+note = "PSC threshold lower bound: anyone holding more than 25% (and up to 50%) of shares or voting rights is a PSC"
+authority = "https://www.gov.uk/government/publications/guidance-to-the-people-with-significant-control-requirements-for-companies-and-limited-liability-partnerships"
+
+[[threshold]]
+key = "psc_50_percent_threshold_mid"
+value = "more than 50%"
+note = "Holding more than 50% (and up to 75%) is the next PSC band"
+authority = "https://www.gov.uk/government/publications/guidance-to-the-people-with-significant-control-requirements-for-companies-and-limited-liability-partnerships"
+
+[[threshold]]
+key = "psc_75_percent_threshold_upper"
+value = "75% or more"
+note = "Holding 75% or more is the highest PSC band — confers special-resolution control"
+authority = "https://www.gov.uk/government/publications/guidance-to-the-people-with-significant-control-requirements-for-companies-and-limited-liability-partnerships"
+
+[[threshold]]
+key = "psc_change_filing_deadline"
+value = "14 days internal + 14 days at Companies House"
+note = "Update internal PSC register within 14 days; file at Companies House within next 14 days"
+authority = "https://www.gov.uk/government/publications/guidance-to-the-people-with-significant-control-requirements-for-companies-and-limited-liability-partnerships"
+
+[[checklist]]
+section = "Pre-allotment"
+items = [
+  "Articles permit the share class and number to be issued",
+  "Shareholder resolution authorising directors to allot, if required",
+  "Pre-emption rights observed (or disapplied by shareholder resolution)",
+  "Board pack prepared (allotment resolution, subscription forms, allotment schedule)"
+]
+
+[[checklist]]
+section = "At allotment"
+items = [
+  "Subscription agreement signed by each subscriber",
+  "Subscription monies received in company bank account",
+  "Board minutes record allotment and authorise share certificates",
+  "Register of members updated immediately",
+  "Share certificates prepared (executed under company seal or with two director signatures or director + secretary)",
+  "PSC register reviewed for changes"
+]
+
+[[checklist]]
+section = "Within 1 month of allotment"
+items = [
+  "SH01 filed at Companies House (online or paper)",
+  "PSC change forms filed at Companies House if applicable",
+  "Cap table refreshed for stakeholders"
+]
+
+[[checklist]]
+section = "Within 2 months of allotment"
+items = [
+  "Share certificates delivered to subscribers (or held to their order with written confirmation)"
+]
+
+[[trap]]
+trap = "Late SH01"
+why = "Late filing is a criminal offence by every officer in default; Companies House can apply civil penalties and refuse to register the allotment until corrected."
+
+[[trap]]
+trap = "Forgetting pre-emption rights"
+why = "Existing shareholders may have statutory or articles-based pre-emption rights — disapply by shareholder resolution before allotment if needed."
+
+[[trap]]
+trap = "PSC threshold crossed but not filed"
+why = "PSC offences are criminal and Companies House actively reviews. If the round pushes someone above/below 25%, 50%, or 75%, file PSC change forms within the deadline."
+
+[[trap]]
+trap = "Issuing shares without proper authority"
+why = "Articles or shareholder resolution must authorise directors to allot — model articles allow this for the first allotment, but check carefully for subsequent rounds."
+
+[[trap]]
+trap = "Not collecting cash before allotting (for SEIS/EIS)"
+why = "SEIS/EIS shares must be paid up in cash at the time of issue — paper allotments later 'paid up' fail the conditions."
+
+[[timeline_rule]]
+trigger = "allotment_date"
+description = "Key dates measured from share allotment."
+[[timeline_rule.events]]
+offset_days = 30
+label = "SH01 filing deadline at Companies House (1 month)"
+source = "Companies Act 2006 s.555"
+[[timeline_rule.events]]
+offset_days = 60
+label = "Share certificates ready for delivery (2 months)"
+source = "Companies Act 2006 s.769"
+[[timeline_rule.events]]
+offset_days = 14
+label = "PSC register internal update deadline (where applicable)"
+source = "Companies House PSC guidance"
+[[timeline_rule.events]]
+offset_days = 28
+label = "PSC change filed at Companies House (14 days internal + 14 days external)"
+source = "Companies House PSC guidance"
+
+[[question_set]]
+section = "Pre-issue procedural"
+questions = [
+  "What share class is being issued — ordinary, preference, growth, deferred?",
+  "Do the articles permit this class? If not, is an article amendment needed first?",
+  "Are pre-emption rights engaged? Have they been disapplied?",
+  "Is there sufficient authority for directors to allot?",
+  "Is the subscription price market value, par + premium, or below par (latter is invalid in UK)?",
+  "Is the consideration cash only (required for SEIS/EIS)?"
+]
+
+[[question_set]]
+section = "Post-issue compliance"
+questions = [
+  "Has the register of members been updated?",
+  "Are share certificates prepared and ready?",
+  "Has SH01 been filed within 1 month?",
+  "Has the PSC position been reviewed and any change filed?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk SH01 return of allotment 1 month"
+verify = "Confirm SH01 deadline is still 1 month."
+
+[[freshness_query]]
+query = "site:gov.uk PSC register significant control deadline"
+verify = "Confirm PSC change deadlines still 14 + 14 days."
+
+decision_advice = "Drive the share-issue process from a cap-table tool (Capdesk, Carta, SeedLegals, Vestd, etc.) so SH01 + register of members + PSC tracking + SEIS/EIS records all flow from one source. The most expensive errors are: (1) late SH01, (2) missed PSC change, and (3) cash not received before allotment for SEIS/EIS shares."

@@ -1,0 +1,196 @@
+slug = "emi"
+title = "Enterprise Management Incentives (EMI) share options"
+last_reviewed = "2026-05-09"
+summary = "EMI is the UK's most generous tax-advantaged employee share option scheme for SMEs. Options up to £250,000 per employee over 3 years, with no Income Tax or NIC at exercise if granted at market value, and 10% Business Asset Disposal Relief CGT on sale."
+when_to_use = "Granting share options to employees (and certain directors who work ≥ 25 hours/week or 75% of working time) of a qualifying SME."
+
+headlines = [
+  "Per-employee limit: £250,000 of unexercised EMI options (over 3 years).",
+  "Per-company limit: £3,000,000 total unexercised EMI options.",
+  "Company gross asset cap: £120,000,000 (raised from £30m on 6 April 2026 — verify with current HMRC guidance).",
+  "Employee FTE cap: fewer than 500 (raised from 250 on 6 April 2026 — verify).",
+  "Notification window: HMRC must be notified by 6 July following the end of the tax year of grant.",
+  "Independent valuation (HMRC AMV agreement) is strongly recommended before grant — locks in the strike price."
+]
+
+[[citation]]
+title = "Tax and Employee Share Schemes: Enterprise Management Incentives (EMI)"
+url = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Employee share schemes: end of year template"
+url = "https://www.gov.uk/government/publications/employment-related-securities-end-of-year-return-template"
+publisher = "GOV.UK"
+
+[[threshold]]
+key = "per_employee_option_limit"
+value = "£250,000"
+note = "Unexercised market value of EMI options held per employee at any time within rolling 3 years"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "per_company_total_option_limit"
+value = "£3,000,000"
+note = "Total unexercised EMI options market value across the company"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "company_gross_assets_limit"
+value = "£120,000,000"
+note = "Gross asset cap (raised from £30m on 6 April 2026 — confirm with HMRC guidance for current period)"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "company_fte_employee_limit"
+value = "fewer than 500"
+note = "FTE cap (raised from fewer than 250 on 6 April 2026 — confirm with HMRC guidance for current period)"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "employee_working_time_test"
+value = "≥ 25 hours/week OR ≥ 75% of working time"
+note = "Employee/director must commit at least 25 working hours per week, or if less, at least 75% of their working time on the company"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "material_interest_threshold"
+value = "30%"
+note = "Employee must not have a material interest >30% in the company before grant"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "exercise_window"
+value = "10 years"
+note = "Options must be exercisable within 10 years of grant"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "grant_notification_deadline"
+value = "6 July following end of tax year of grant"
+note = "ALL EMI grants must be notified online via ERS to HMRC by this date or qualifying status is lost"
+authority = "https://www.gov.uk/tax-employee-share-schemes/enterprise-management-incentives-emis"
+
+[[threshold]]
+key = "annual_return_deadline"
+value = "6 July following each tax year"
+note = "Annual ERS return required for every active EMI scheme"
+authority = "https://www.gov.uk/government/publications/employment-related-securities-end-of-year-return-template"
+
+[[threshold]]
+key = "cgt_rate_on_disposal_with_bad"
+value = "10% (or current BADR rate)"
+note = "On qualifying EMI shares held at least 2 years between grant and sale — Business Asset Disposal Relief"
+authority = "https://www.gov.uk/business-asset-disposal-relief"
+
+[[checklist]]
+section = "Company eligibility"
+items = [
+  "Independent (not a 51% subsidiary or under control of another company, except a company that itself qualifies)",
+  "Permanent UK establishment",
+  "Gross assets ≤ £120,000,000",
+  "Fewer than 500 FTE employees",
+  "Carrying on a qualifying trade (excluded activity rules similar to EIS apply)",
+  "Not in financial difficulty"
+]
+
+[[checklist]]
+section = "Employee eligibility"
+items = [
+  "Employee or full-time working director of the company",
+  "Works ≥ 25 hours/week OR ≥ 75% of working time on the company",
+  "Does not hold a material interest >30% before grant",
+  "Granted on a discretionary basis"
+]
+
+[[checklist]]
+section = "Grant mechanics"
+items = [
+  "Board resolution granting options",
+  "Written option agreement signed by company and employee",
+  "Strike price set (recommended: at AMV agreed with HMRC for tax-free exercise)",
+  "Vesting schedule defined",
+  "Disqualifying events documented (resignation, change of control, etc.)",
+  "EMI scheme registered with HMRC online (one-time)",
+  "Each grant notified within deadline"
+]
+
+[[checklist]]
+section = "Valuation (AMV) workflow"
+items = [
+  "Prepare valuation report justifying market value",
+  "Submit VAL231 to HMRC Shares and Assets Valuation",
+  "HMRC AMV agreement letter received and applied at grant",
+  "AMV agreement valid for 90 days unless extended by HMRC",
+  "Re-agree AMV after material events (funding round, acquisition discussions)"
+]
+
+[[checklist]]
+section = "Annual compliance"
+items = [
+  "Annual ERS return filed by 6 July",
+  "All grants, vests, exercises, lapses, cancellations reported",
+  "Disqualifying events reported within 92 days"
+]
+
+[[trap]]
+trap = "Missing the grant notification deadline"
+why = "An EMI option not notified by the deadline loses its qualifying status — taxed as an unapproved option (Income Tax + NIC at exercise on the gain over strike)."
+
+[[trap]]
+trap = "Granting EMI to a non-qualifying employee or contractor"
+why = "Contractors are not employees — their options are not EMI. Working time test is strict."
+
+[[trap]]
+trap = "Granting at below-AMV without HMRC agreement"
+why = "Discount below market value at grant triggers Income Tax on the discount when exercised — kills the headline benefit."
+
+[[trap]]
+trap = "Disqualifying event not reported within 92 days"
+why = "After 92 days, post-event growth is taxed as Income Tax/NIC, not CGT."
+
+[[trap]]
+trap = "Forgetting the 2-year clock for BADR (10% CGT)"
+why = "Shares (acquired by exercise of EMI option) must be held — counting from grant — for at least 2 years before sale to qualify for 10% BADR rate. Selling shortly after exercise without the 2-year window costs ~10% extra CGT."
+
+[[timeline_rule]]
+trigger = "option_grant_date"
+description = "Key EMI dates measured from each option grant."
+[[timeline_rule.events]]
+offset_days = 92
+label = "Deadline to report any disqualifying event"
+source = "GOV.UK EMI guidance"
+[[timeline_rule.events]]
+label = "EMI notification deadline: 6 July following end of tax year of grant"
+source = "GOV.UK EMI guidance"
+[[timeline_rule.events]]
+offset_years = 10
+label = "Last possible exercise date"
+source = "ITEPA 2003 sch 5"
+
+[[question_set]]
+section = "Pre-EMI scoping"
+questions = [
+  "How many employees will receive options in the first batch?",
+  "What total option pool is being created (% of fully diluted)?",
+  "Has a recent valuation been done? Is there a 409A or similar that could ground AMV?",
+  "Is a fundraise imminent? AMV may rise materially after closing.",
+  "Is HMRC AMV agreement being sought before grant?",
+  "What vesting schedule (4-year with 1-year cliff is most common)?",
+  "What disqualifying events trigger lapse — leaver good/bad, change of control, etc.?",
+  "Is there a leaver clause distinguishing good/bad leavers?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk EMI options employee limit £250,000"
+verify = "Confirm per-employee EMI limit."
+
+[[freshness_query]]
+query = "site:gov.uk EMI gross assets limit £120 million 2026"
+verify = "Confirm gross assets cap (raised April 2026 — make sure value is current)."
+
+[[freshness_query]]
+query = "site:gov.uk EMI annual return ERS deadline 6 July"
+verify = "Confirm annual return deadline still 6 July."
+
+decision_advice = "Set up the EMI scheme BEFORE the first meaningful funding round if possible — share value (and therefore strike price) typically jumps on closing, eroding option upside. Get HMRC AMV agreement for every grant batch. Don't grant options to contractors; use unapproved options or growth shares for them instead."

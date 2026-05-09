@@ -1,0 +1,145 @@
+slug = "advance-assurance"
+title = "HMRC Venture Capital Schemes Advance Assurance"
+last_reviewed = "2026-05-09"
+summary = "Advance assurance is HMRC's pre-investment confirmation that a proposed share issue is likely to qualify for SEIS, EIS, VCT, or SITR. It is optional but most investors expect it. It is not investor-level approval and cannot be used to authorise SEIS3/EIS3 certificates — those come later from the compliance statement."
+when_to_use = "Before issuing SEIS or EIS shares, when the company is genuinely seeking external investment and wants HMRC's view on eligibility."
+
+headlines = [
+  "Advance assurance applies to a SPECIFIC proposed investment — separate application per proposed round.",
+  "If facts change after assurance is given, the assurance may no longer apply.",
+  "Standard HMRC target: 15 working days response. Complex cases: up to 40 working days.",
+  "HMRC explicitly rejects speculative applications where there is no genuine fundraise lined up.",
+  "Direct raises must list prospective investors (names, addresses, amounts). Funds/platforms can substitute their own evidence.",
+  "Assurance is COMPANY-level — does not confirm any individual investor personally qualifies."
+]
+
+[[citation]]
+title = "Apply for advance assurance on a venture capital scheme"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-advance-assurance"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "VCM60110 — Advance assurance: introduction"
+url = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60110"
+publisher = "HMRC Venture Capital Schemes Manual"
+
+[[citation]]
+title = "VCM60170 — Advance assurance: HMRC service standards"
+url = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60170"
+publisher = "HMRC Venture Capital Schemes Manual"
+
+[[threshold]]
+key = "hmrc_response_target_standard"
+value = "15 working days"
+note = "HMRC service standard for most advance assurance applications"
+authority = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60170"
+
+[[threshold]]
+key = "hmrc_response_target_complex"
+value = "40 working days"
+note = "For more complex cases"
+authority = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60170"
+
+[[threshold]]
+key = "agent_authority_freshness"
+value = "3 months"
+note = "Agent authority letter (64-8 or equivalent) must typically be dated within 3 months of submission"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-advance-assurance"
+
+[[checklist]]
+section = "Pre-application readiness"
+items = [
+  "Company has its Corporation Tax UTR",
+  "Company has its Companies House authentication code",
+  "Director or agent (with current 64-8 authorisation) submits",
+  "Genuine fundraise is lined up (not speculative)",
+  "Specific investment amount and investor list (or fund evidence) ready"
+]
+
+[[checklist]]
+section = "Application pack"
+items = [
+  "Cover letter explaining the investment proposal",
+  "Latest accounts (or management accounts if too young)",
+  "Business plan or pitch deck",
+  "Financial forecasts (cash flow, P&L, balance sheet — at least 2 years)",
+  "Use-of-funds schedule",
+  "Memorandum and articles of association (current and any proposed)",
+  "Register of members / cap table",
+  "Subscription agreement (draft acceptable)",
+  "Shareholders' agreement (draft) if any",
+  "Any side letters or investor rights documents",
+  "Details of grants, subsidies, state aid, prior SEIS/EIS/VCT/SITR",
+  "Investor list with names, addresses, amounts (direct raises) OR fund/platform evidence",
+  "Risk-to-capital narrative — why is the investment genuinely growth-and-development focused, not low-risk",
+  "Explanation of qualifying trade and any R&D activity",
+  "Agent authority letter (64-8) within 3 months if filed by agent"
+]
+
+[[checklist]]
+section = "Submission"
+items = [
+  "Use the online HMRC venture capital schemes service or email the dedicated address per current GOV.UK page",
+  "Single bundled PDF often simplest",
+  "Reference proposed share class and amounts clearly",
+  "Track HMRC reference number once received"
+]
+
+[[trap]]
+trap = "Speculative submissions"
+why = "HMRC will refuse to review applications where no genuine fundraise is lined up — wastes time and may damage trust on resubmission."
+
+[[trap]]
+trap = "Submitting without prospective investor details"
+why = "Direct raises must include investor identity. Without it (or fund/platform evidence), HMRC will reject."
+
+[[trap]]
+trap = "Treating assurance as final approval"
+why = "It is a pre-investment indication. Real approval is via SEIS1/EIS1 compliance statement after the issue."
+
+[[trap]]
+trap = "Changing share rights, articles, or use of funds after assurance"
+why = "Material changes invalidate the assurance — re-confirm or HMRC may decline the eventual compliance statement."
+
+[[trap]]
+trap = "Mixing SEIS and EIS in one application without sequencing"
+why = "Each scheme needs its own application. SEIS issue must precede EIS issue — make sequencing explicit."
+
+[[timeline_rule]]
+trigger = "application_submission_date"
+description = "Key dates from advance assurance submission."
+[[timeline_rule.events]]
+offset_days = 21
+label = "HMRC service target for standard cases (~15 working days)"
+source = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60170"
+[[timeline_rule.events]]
+offset_days = 56
+label = "HMRC service target for complex cases (~40 working days)"
+source = "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60170"
+
+[[question_set]]
+section = "Investor commitment"
+questions = [
+  "Are prospective investors actually committed (term sheet, soft circle, signed subscription)?",
+  "What is the proposed total raise per scheme?",
+  "Is the raise direct, via a fund, or via a crowdfunding/angel platform?",
+  "Have any investors been identified as 'connected' (>30% rule)?"
+]
+
+[[question_set]]
+section = "Scheme sequencing"
+questions = [
+  "SEIS only, EIS only, or both?",
+  "If both: what split, and is the SEIS share issue scheduled before the EIS share issue?",
+  "Is the company near any limit (gross assets, FTE, prior funding) that might disqualify it?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk apply for advance assurance venture capital schemes"
+verify = "Confirm submission route and required documents are current."
+
+[[freshness_query]]
+query = "site:gov.uk HMRC advance assurance response time service standard"
+verify = "Confirm 15/40 working day targets are current."
+
+decision_advice = "Submit advance assurance only when there is a genuine, specific fundraise lined up. Make the use-of-funds and risk-to-capital narratives bulletproof — these are where most rejections originate. Build the pack to be reusable for the eventual SEIS1/EIS1 compliance statement (most documents are the same). If raising both SEIS and EIS, submit two applications, sequenced."

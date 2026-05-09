@@ -1,0 +1,219 @@
+slug = "eis"
+title = "Enterprise Investment Scheme (EIS)"
+last_reviewed = "2026-05-09"
+summary = "EIS is the follow-on equity scheme after SEIS. Larger raises (up to £5m/year, £12m lifetime, higher for Knowledge Intensive Companies), wider eligibility envelope, but cannot be issued before SEIS shares if SEIS is also intended."
+when_to_use = "Series A or later equity round, OR follow-on from SEIS, in a UK company that meets EIS limits."
+
+headlines = [
+  "Issue all SEIS shares BEFORE the first EIS share — once EIS is issued, the company cannot later issue SEIS.",
+  "Most companies must raise EIS within 7 years of their first commercial sale (longer for KICs).",
+  "Annual limit: £5m EIS+other risk capital per 12 months. Lifetime: £12m (£20m for Knowledge Intensive Companies).",
+  "EIS funds must be used within 2 years of the investment or the start of trade if later.",
+  "EIS shares must be paid for in cash, fully paid at issue, full-risk ordinary, not redeemable.",
+  "Investors get 30% Income Tax relief, CGT deferral, loss relief, and IHT relief after 2 years."
+]
+
+[[citation]]
+title = "Apply to use the Enterprise Investment Scheme to raise money for your company"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Apply for advance assurance on a venture capital scheme"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-advance-assurance"
+publisher = "GOV.UK"
+
+[[citation]]
+title = "Tax relief for investors using venture capital schemes"
+url = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+publisher = "GOV.UK"
+
+[[threshold]]
+key = "annual_funding_cap"
+value = "£5,000,000"
+note = "Per 12-month rolling period across EIS+SEIS+VCT+other risk-capital schemes (£10m for Knowledge Intensive Companies)"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "lifetime_funding_cap"
+value = "£12,000,000"
+note = "Lifetime EIS total (£20m for Knowledge Intensive Companies)"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "max_full_time_equivalent_employees"
+value = "fewer than 250"
+note = "(fewer than 500 for Knowledge Intensive Companies)"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "gross_assets_pre_investment"
+value = "≤ £30,000,000"
+note = "Immediately before the EIS investment"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "gross_assets_post_investment"
+value = "≤ £35,000,000"
+note = "Immediately after the EIS investment"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "first_commercial_sale_window"
+value = "7 years"
+note = "Most companies must raise EIS within 7 years of first commercial sale (10 years for Knowledge Intensive Companies). Some exceptions apply."
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "fund_deployment_window"
+value = "2 years"
+note = "Within 2 years of investment OR start of trade if later"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "investor_individual_annual_limit"
+value = "£1,000,000"
+note = "Per-investor annual EIS Income Tax relief subscription cap (£2m if at least £1m goes into Knowledge Intensive Companies)"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "investor_income_tax_relief_rate"
+value = "30%"
+note = "Of the amount subscribed, against Income Tax"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "investor_connection_threshold"
+value = "30%"
+note = "Same connection rule as SEIS for Income Tax relief — but EIS is stricter on directors than SEIS"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "compliance_holding_period"
+value = "3 years"
+note = "Minimum holding period from issue or start of trade if later"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors"
+
+[[threshold]]
+key = "eis1_minimum_trade_period"
+value = "4 months"
+note = "Earliest EIS1 trigger — qualifying business activity for 4 months"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[threshold]]
+key = "eis1_filing_deadline"
+value = "2 years"
+note = "Within 2 years after end of tax year of share issue, OR within 2 years after end of 4-month qualifying period, whichever is later"
+authority = "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme"
+
+[[checklist]]
+section = "Eligibility — company"
+items = [
+  "Permanent UK establishment",
+  "Unquoted (AIM is OK)",
+  "Not controlled by another company",
+  "Fewer than 250 FTE (500 for KIC)",
+  "Gross assets ≤ £30m pre / ≤ £35m post",
+  "Within first commercial sale window (7y standard, 10y KIC)",
+  "Excluded activities ≤ 20% of trade",
+  "Risk-to-capital condition met (genuine objective of growth and development; investment is not low-risk)"
+]
+
+[[checklist]]
+section = "Eligibility — shares"
+items = [
+  "Newly issued",
+  "Fully paid in cash at issue",
+  "Full-risk ordinary shares",
+  "Not redeemable",
+  "No risk-reducing arrangements",
+  "No pre-arranged exit, buyback, or capital protection"
+]
+
+[[checklist]]
+section = "Order of operations vs SEIS"
+items = [
+  "Confirm whether SEIS will also be raised — if yes, all SEIS shares MUST be issued before any EIS shares",
+  "If SEIS already issued: SEIS investors had to deploy 70% of SEIS money before EIS can be issued (in many cases)",
+  "Apply for EIS advance assurance as a separate application after SEIS is settled",
+  "Issue EIS shares only after assurance and investor close"
+]
+
+[[checklist]]
+section = "EIS1 compliance"
+items = [
+  "After 4 months of qualifying business activity",
+  "Submit EIS1 within statutory deadline (2 years after end of tax year of issue, or 2 years after 4-month qualifying period — whichever later)",
+  "Wait for HMRC authorisation",
+  "Issue EIS3 certificates to investors only after HMRC authorisation"
+]
+
+[[trap]]
+trap = "Issuing EIS shares before all intended SEIS shares are issued"
+why = "Once EIS is issued, the company cannot ever issue SEIS shares again — this is a permanent door-closer."
+
+[[trap]]
+trap = "Missing the 7-year first-commercial-sale window"
+why = "After the window, the company can only raise EIS if it is doing a 'new product or geographical market' qualifying expenditure that is at least 50% of average annual turnover for the last 5 years — much harder to evidence."
+
+[[trap]]
+trap = "Director paid as employee subscribing personally"
+why = "EIS treats remunerated directors more strictly than SEIS — confirm director-investor status before subscription."
+
+[[trap]]
+trap = "Using EIS money for an acquisition"
+why = "EIS money must fund a qualifying business activity, not buy another company."
+
+[[trap]]
+trap = "Risk-to-capital condition failure"
+why = "Even if all numerical conditions are met, HMRC can refuse if the investment looks low-risk or capital-protected."
+
+[[timeline_rule]]
+trigger = "share_issue"
+description = "Key dates measured from the EIS share issue date."
+[[timeline_rule.events]]
+offset_days = 30
+label = "Last day to file SH01 at Companies House"
+source = "Companies Act 2006 s.555"
+[[timeline_rule.events]]
+offset_days = 60
+label = "Last day to deliver share certificates"
+source = "Companies Act 2006 s.769"
+[[timeline_rule.events]]
+offset_months = 4
+label = "Earliest EIS1 submission (qualifying business activity 4 months)"
+source = "ITA 2007 part 5"
+[[timeline_rule.events]]
+offset_years = 2
+label = "Deadline to deploy EIS funds"
+source = "GOV.UK EIS guidance"
+[[timeline_rule.events]]
+offset_years = 3
+label = "End of compliance period"
+source = "ITA 2007 part 5"
+
+[[question_set]]
+section = "EIS readiness"
+questions = [
+  "Has SEIS already been raised? If so, when and how much?",
+  "Has the company made its first commercial sale? When?",
+  "What is the gross asset position now and forecast post-raise?",
+  "How many FTE employees, and is KIC status realistic?",
+  "What is the use-of-funds plan (must deploy in 2 years)?",
+  "Does the proposed investment pass the risk-to-capital condition?",
+  "Are any investors directors, employees, or connected within 30%?"
+]
+
+[[freshness_query]]
+query = "site:gov.uk EIS annual funding limit £5 million"
+verify = "Confirm annual EIS limit and KIC variant."
+
+[[freshness_query]]
+query = "site:gov.uk EIS first commercial sale 7 years"
+verify = "Confirm window and KIC variant (10 years)."
+
+[[freshness_query]]
+query = "site:gov.uk EIS Knowledge Intensive Company definition"
+verify = "Confirm KIC criteria for higher limits."
+
+decision_advice = "Use EIS after SEIS is exhausted, OR alone if SEIS is not viable (eg trade older than 3 years, prior EIS/VCT money, gross assets >£350k). If raising both, sequence the share issues carefully — SEIS issue dates must precede EIS issue dates. Apply for EIS advance assurance separately."
