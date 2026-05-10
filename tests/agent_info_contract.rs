@@ -103,6 +103,37 @@ fn freshness_is_routable() {
 }
 
 #[test]
+fn rules_is_routable() {
+    ukbiz().args(["rules"]).assert().code(0);
+}
+
+#[test]
+fn rules_topic_filter_is_routable() {
+    ukbiz().args(["rules", "--topic", "seis"]).assert().code(0);
+}
+
+#[test]
+fn profile_template_to_stdout_is_routable() {
+    ukbiz().args(["profile", "template"]).assert().code(0);
+}
+
+#[test]
+fn profile_template_and_validate_round_trip() {
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("company.toml");
+    let path_str = path.to_str().unwrap();
+
+    ukbiz()
+        .args(["profile", "template", "--out", path_str])
+        .assert()
+        .code(0);
+    ukbiz()
+        .args(["profile", "validate", path_str])
+        .assert()
+        .code(0);
+}
+
+#[test]
 fn agent_info_is_routable() {
     ukbiz().arg("agent-info").assert().code(0);
 }

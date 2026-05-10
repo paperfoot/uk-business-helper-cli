@@ -120,6 +120,29 @@ pub enum Commands {
         run_search: bool,
     },
 
+    /// Source check — fetch GOV.UK Content API for each citation and flag drift
+    #[command(name = "source")]
+    Source {
+        #[command(subcommand)]
+        action: SourceAction,
+    },
+
+    /// List the machine-evaluable rules per topic
+    Rules {
+        /// Filter to one topic
+        #[arg(long)]
+        topic: Option<String>,
+        /// Filter by severity (blocking | warning | info)
+        #[arg(long)]
+        severity: Option<String>,
+    },
+
+    /// Manage a persistent company.toml profile (the agent's structured memory)
+    Profile {
+        #[command(subcommand)]
+        action: ProfileAction,
+    },
+
     /// Companies House public-data API operations
     #[command(name = "companies-house", visible_alias = "ch")]
     CompaniesHouse {
@@ -158,6 +181,40 @@ pub enum Commands {
     Contract {
         /// Exit code to trigger (0-4)
         code: i32,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum SourceAction {
+    /// Check each citation URL against its source-of-truth and flag drift
+    Check {
+        /// Filter to one topic
+        #[arg(long)]
+        topic: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum ProfileAction {
+    /// Emit a starter company.toml. With --out <path>, write it to that file.
+    Template {
+        /// Optional path to write the template to (otherwise stdout)
+        #[arg(long)]
+        out: Option<String>,
+    },
+    /// Schema-check a profile and surface freshness warnings
+    Validate {
+        /// Path to company.toml
+        path: String,
+    },
+    /// Merge Companies House public-data fields into a profile
+    #[command(name = "merge-ch")]
+    MergeCh {
+        /// Path to company.toml
+        path: String,
+        /// Companies House CRN to merge from
+        #[arg(long)]
+        crn: String,
     },
 }
 

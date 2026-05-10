@@ -1,6 +1,7 @@
 slug = "patent-box"
 title = "Patent Box — 10% Corporation Tax on patent profits"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "Patent Box gives a 10% effective Corporation Tax rate on profits attributable to qualifying patents and similar IP. Requires UK or EU patent grant, qualifying development by the company or group, and the company to elect into the regime."
 when_to_use = "Companies that own or exclusively license qualifying IP (mainly UK or EU patents) and earn profits attributable to that IP."
 

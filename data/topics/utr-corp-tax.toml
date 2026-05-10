@@ -1,6 +1,7 @@
 slug = "utr-corp-tax"
 title = "Corporation Tax UTR and HMRC registration"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "Every UK limited company has a Corporation Tax UTR (10-digit) issued by HMRC after incorporation. The company must notify HMRC of trading within 3 months of becoming active, file CT600 within 12 months of AP end, and pay Corporation Tax within 9 months and 1 day of AP end."
 when_to_use = "After incorporating a company, before first activities, or any time CT registration / filings are involved."
 

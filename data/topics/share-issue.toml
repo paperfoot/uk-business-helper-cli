@@ -1,6 +1,7 @@
 slug = "share-issue"
 title = "Issuing shares — Companies Act paperwork"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "The procedural side of any share issue (whether SEIS, EIS, or unapproved): board resolutions, subscription, allotment, register of members, share certificates, SH01 return at Companies House, PSC review."
 when_to_use = "Any new equity issue from the company."
 

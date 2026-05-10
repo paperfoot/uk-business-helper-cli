@@ -1,6 +1,7 @@
 slug = "advance-assurance"
 title = "HMRC Venture Capital Schemes Advance Assurance"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "Advance assurance is HMRC's pre-investment confirmation that a proposed share issue is likely to qualify for SEIS, EIS, VCT, or SITR. It is optional but most investors expect it. It is not investor-level approval and cannot be used to authorise SEIS3/EIS3 certificates — those come later from the compliance statement."
 when_to_use = "Before issuing SEIS or EIS shares, when the company is genuinely seeking external investment and wants HMRC's view on eligibility."
 

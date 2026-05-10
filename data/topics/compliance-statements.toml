@@ -1,6 +1,7 @@
 slug = "compliance-statements"
 title = "SEIS1 / EIS1 compliance statements and SEIS3 / EIS3 investor certificates"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "After share issue, the company files a compliance statement (SEIS1 or EIS1) with HMRC. HMRC reviews and, if accepted, issues an authorisation letter, a unique investment reference, and the SEIS3/EIS3 certificates that the company then completes for each investor. Investors need the certificate to claim relief."
 when_to_use = "After issuing SEIS or EIS shares and reaching the earliest compliance trigger."
 

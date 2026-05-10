@@ -14,6 +14,8 @@ pub struct Topic {
     pub slug: String,
     pub title: String,
     pub last_reviewed: String,
+    #[serde(default = "default_version")]
+    pub version: String,
     pub summary: String,
     #[serde(default)]
     pub when_to_use: String,
@@ -33,8 +35,47 @@ pub struct Topic {
     pub question_sets: Vec<QuestionSet>,
     #[serde(default, rename = "freshness_query")]
     pub freshness_queries: Vec<FreshnessQuery>,
+    #[serde(default, rename = "rule")]
+    pub rules: Vec<Rule>,
     #[serde(default)]
     pub decision_advice: String,
+}
+
+fn default_version() -> String {
+    "1.0.0".to_string()
+}
+
+fn default_severity() -> String {
+    "blocking".to_string()
+}
+
+/// Machine-evaluable rule. Anchors a checklist item to a deterministic
+/// predicate over a `company.toml` field. The `id` is stable across
+/// versions — agents can reference rules by id in assessment output.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Rule {
+    /// Stable dotted id, e.g. "seis.company.gross_assets_at_issue".
+    pub id: String,
+    /// Human-readable description of what's being checked.
+    pub description: String,
+    /// Dotted path into a company.toml (e.g. "company.gross_assets_gbp").
+    pub field: String,
+    /// One of: lte, lt, gte, gt, eq, neq, in, not_in, exists.
+    pub op: String,
+    /// Threshold value (number, string, bool, or array).
+    pub value: serde_json::Value,
+    /// Optional unit hint (e.g. "GBP", "months", "percent").
+    #[serde(default)]
+    pub unit: String,
+    /// Optional index into the topic's [[citation]] array.
+    #[serde(default)]
+    pub cite_idx: Option<usize>,
+    /// "blocking" | "warning" | "info". Default: blocking.
+    #[serde(default = "default_severity")]
+    pub severity: String,
+    /// Optional gating expression (free-text for now, e.g. "scheme == 'seis'").
+    #[serde(default)]
+    pub applies_when: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -177,7 +218,9 @@ pub struct TopicSummary {
     pub slug: String,
     pub title: String,
     pub last_reviewed: String,
+    pub version: String,
     pub summary: String,
+    pub rule_count: usize,
 }
 
 pub fn list_topic_summaries() -> Vec<TopicSummary> {
@@ -188,6 +231,8 @@ pub fn list_topic_summaries() -> Vec<TopicSummary> {
                 slug: t.slug,
                 title: t.title,
                 last_reviewed: t.last_reviewed,
+                version: t.version,
+                rule_count: t.rules.len(),
                 summary: t.summary,
             })
         })

@@ -1,6 +1,6 @@
 [package]
 name = "ukbiz"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Agent-friendly guidance CLI for UK startup matters: SEIS, EIS, R&D relief, EMI, share issues, Companies House"

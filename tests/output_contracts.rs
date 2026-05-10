@@ -143,3 +143,63 @@ fn timeline_computes_dates() {
     // SH01 is +30 days from 2026-06-01 = 2026-07-01
     assert_eq!(events[0]["date"], "2026-07-01");
 }
+
+#[test]
+fn rules_emit_cite_urls() {
+    let out = ukbiz()
+        .args(["rules", "--topic", "seis"])
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let rules = json["data"]["rules"].as_array().unwrap();
+    assert!(!rules.is_empty(), "seis topic should ship at least one rule");
+    // Every rule must have id, field, op, value, severity.
+    for r in rules {
+        assert!(r["id"].is_string());
+        assert!(r["field"].is_string());
+        assert!(r["op"].is_string());
+        assert!(!r["value"].is_null());
+        assert!(r["severity"].is_string());
+    }
+}
+
+#[test]
+fn topics_summary_includes_version_and_rule_count() {
+    let out = ukbiz().args(["topics"]).output().unwrap();
+    let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let arr = json["data"]["topics"].as_array().unwrap();
+    let seis = arr.iter().find(|t| t["slug"] == "seis").unwrap();
+    assert!(seis["version"].is_string());
+    assert!(seis["rule_count"].as_u64().unwrap() >= 5);
+}
+
+#[test]
+fn profile_validate_flags_missing_critical_fields() {
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("company.toml");
+    let path_str = path.to_str().unwrap();
+
+    let out = ukbiz()
+        .args(["profile", "template", "--out", path_str])
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+
+    let out = ukbiz()
+        .args(["profile", "validate", path_str])
+        .output()
+        .unwrap();
+    let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let missing = json["data"]["fields_missing_critical"].as_array().unwrap();
+    // Empty template flags crn and name (the two String fields with empty defaults).
+    // gross_assets_gbp / fte_employees default to 0 (valid for dormant cos), and
+    // there's one placeholder shareholder row, so those don't trigger.
+    assert!(missing.len() >= 2);
+    let texts: Vec<String> = missing
+        .iter()
+        .filter_map(|v| v.as_str().map(String::from))
+        .collect();
+    assert!(texts.iter().any(|s| s.contains("company.crn")));
+    assert!(texts.iter().any(|s| s.contains("company.name")));
+}

@@ -30,19 +30,32 @@ itself does NOT file or apply for anything.
 ## Fast path
 
 ```bash
-{name} agent-info               # full capability manifest
-{name} topics                   # list available topics
-{name} guide seis               # full SEIS guidance
-{name} thresholds --topic seis  # numeric limits with citations
+{name} agent-info                              # full capability manifest
+{name} topics                                  # list available topics
+{name} guide seis                              # full SEIS guidance
+{name} thresholds --topic seis                 # numeric limits with citations
 {name} timeline --topic seis --anchor 2026-06-01  # date math
-{name} traps eis                # common mistakes
-{name} questions seis           # what to ask the founder
-{name} freshness seis           # what to verify is still current
+{name} traps eis                               # common mistakes
+{name} questions seis                          # what to ask the founder
+
+# Deterministic freshness (preferred):
+{name} source check --topic seis               # GOV.UK Content API drift
+# Search-engine sanity check (fallback):
+{name} freshness seis --run-search
+
+# Machine-evaluable rules:
+{name} rules --topic seis                      # rule schema for v0.3 `assess`
+
+# Persistent company memory:
+{name} profile template --out company.toml
+{name} profile merge-ch company.toml --crn 17197059
+{name} profile validate company.toml
+
 {name} companies-house lookup 17197059
-{name} doctor                   # environment check
+{name} doctor                                  # environment check
 ```
 
-## Topics covered (v0.1)
+## Topics covered
 
 - `seis` — Seed Enterprise Investment Scheme
 - `eis` — Enterprise Investment Scheme
@@ -58,18 +71,29 @@ itself does NOT file or apply for anything.
 
 ## How to consult this CLI as an agent
 
-1. When the user mentions an SEIS/EIS/EMI/R&D/CT/Companies House topic,
-   run `{name} guide <topic>` to load structured guidance.
-2. Use the `headlines` array to anchor your response — these are the
-   non-negotiable rules.
-3. Use `questions` to interview the user — never assume facts.
-4. Use `traps` to warn about common mistakes specific to the topic.
-5. Use `timeline --topic <t> --anchor <date>` to compute filing
-   deadlines from a share issue or accounting period end.
-6. Use `companies-house lookup <crn>` for any UK company you need to
-   verify (status, officers, PSCs, SIC codes).
-7. Use `freshness` to surface what to verify with current sources;
-   pair with the `search` CLI when material thresholds matter.
+1. **Load guidance first**. `{name} guide <topic>` for headlines + summary
+   + decision advice. The `headlines` are the non-negotiable rules.
+2. **Pre-flight freshness**. Before quoting any threshold, run
+   `{name} source check --topic <slug>`. This hits the GOV.UK Content
+   API and tells you if any cited page has been updated since the
+   topic's `last_reviewed` date. If something drifted, re-read it.
+3. **Persistent company memory**. For any company you'll work with
+   across sessions, agree on a `company.toml` location. Use:
+   `{name} profile template --out company.toml`,
+   `{name} profile merge-ch company.toml --crn <CRN>`,
+   then edit by hand for cap-table %, gross assets, FTE, prior funding.
+4. **Interview using structured questions**. `{name} questions <topic>`.
+   Don't assume facts.
+5. **Compute deadlines**. `{name} timeline --topic <t> --anchor <date>`
+   from share-issue or accounting-period-end.
+6. **Reason over rules**. `{name} rules --topic <t>` returns the
+   machine-evaluable predicates with stable IDs and citation URLs.
+   `{name} assess` is v0.3 — until then, evaluate the rules yourself
+   against the company's `company.toml`.
+7. **Warn on traps**. `{name} traps <topic>` before any irreversible
+   action (issuing shares, signing investor docs, filing with HMRC).
+8. **Verify with Companies House**. `{name} companies-house lookup
+   <crn>` for status, officers, PSCs, SIC codes, filings.
 
 ## Output format
 

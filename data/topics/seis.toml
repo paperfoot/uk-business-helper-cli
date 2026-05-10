@@ -1,6 +1,7 @@
 slug = "seis"
 title = "Seed Enterprise Investment Scheme (SEIS)"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "SEIS gives investors generous Income Tax and CGT reliefs for backing very early-stage UK companies. The company route is: confirm eligibility, get advance assurance, issue shares, file SH01, wait until 4 months of trade or 70% of money spent, submit SEIS1, then issue SEIS3 certificates to investors after HMRC authorises them."
 when_to_use = "First external equity round in a young UK company that has not previously taken EIS or VCT money."
 
@@ -336,3 +337,115 @@ query = "site:gov.uk SEIS advance assurance HMRC response time"
 verify = "Confirm HMRC service standards have not changed."
 
 decision_advice = "If the company is young, pre-revenue or low revenue, has no prior EIS/VCT, and the founder wants to raise from external angels: SEIS first is almost always correct. If the founder personally holds >30% and is the only proposed investor, SEIS does NOT give them Income Tax relief — recommend external angel investors instead."
+
+# ── Machine-evaluable rules ─────────────────────────────────────────────────
+# `field` paths assume the company.toml schema produced by `ukbiz profile template`.
+
+[[rule]]
+id = "seis.company.gross_assets_at_issue"
+description = "Gross assets at the time of the SEIS share issue must be ≤ £350,000."
+field = "company.gross_assets_gbp"
+op = "lte"
+value = 350000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.company.fte_at_issue"
+description = "Fewer than 25 FTE employees at the time of the SEIS share issue."
+field = "company.fte_employees"
+op = "lt"
+value = 25
+unit = "headcount"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.company.no_prior_eis"
+description = "Company must not have previously received EIS investment."
+field = "company.prior_eis_raised_gbp"
+op = "lte"
+value = 0
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.company.no_prior_vct"
+description = "Company must not have previously received VCT investment."
+field = "company.prior_vct_raised_gbp"
+op = "lte"
+value = 0
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.company.trade_age_months"
+description = "Qualifying trade carried on for ≤ 36 months (3 years)."
+field = "company.trade_age_months"
+op = "lte"
+value = 36
+unit = "months"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.company.lifetime_seis_cap"
+description = "Total SEIS raised by company (lifetime) ≤ £250,000."
+field = "company.prior_seis_raised_gbp"
+op = "lte"
+value = 250000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.company.uk_establishment"
+description = "Company has a permanent UK establishment."
+field = "company.uk_establishment"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.company.unquoted"
+description = "Company is unquoted (no shares listed on a recognised stock exchange)."
+field = "company.unquoted"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "seis.shares.fully_paid_in_cash"
+description = "SEIS shares must be fully paid for in cash at the time of issue."
+field = "round.fully_paid_in_cash"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+applies_when = "round.scheme == 'seis'"
+
+[[rule]]
+id = "seis.shares.full_risk_ordinary"
+description = "SEIS shares must be full-risk ordinary (not redeemable, no special asset rights)."
+field = "round.share_class_full_risk_ordinary"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+applies_when = "round.scheme == 'seis'"
+
+[[rule]]
+id = "seis.investor.connection_pct_for_relief"
+description = "An investor with >30% holdings (votes/capital/assets) is connected and cannot claim SEIS Income Tax relief on their own subscription."
+field = "investor.post_round_holding_pct"
+op = "lte"
+value = 30
+unit = "percent"
+cite_idx = 2
+severity = "warning"
+applies_when = "investor.claims_income_tax_relief == true"

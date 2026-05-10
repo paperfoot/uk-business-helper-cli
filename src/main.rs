@@ -14,7 +14,9 @@ mod topics;
 
 use clap::Parser;
 
-use cli::{Cli, Commands, CompaniesHouseAction, ConfigAction, SkillAction};
+use cli::{
+    Cli, Commands, CompaniesHouseAction, ConfigAction, ProfileAction, SkillAction, SourceAction,
+};
 use output::{Ctx, Format};
 
 fn has_json_flag() -> bool {
@@ -70,6 +72,17 @@ fn main() {
         Commands::Freshness { topic, run_search } => {
             commands::freshness::run(ctx, topic.as_deref(), run_search)
         }
+        Commands::Source { action } => match action {
+            SourceAction::Check { topic } => commands::source_check::run(ctx, topic.as_deref()),
+        },
+        Commands::Rules { topic, severity } => {
+            commands::rules::run(ctx, topic.as_deref(), severity.as_deref())
+        }
+        Commands::Profile { action } => match action {
+            ProfileAction::Template { out } => commands::profile::template(ctx, out.as_deref()),
+            ProfileAction::Validate { path } => commands::profile::validate(ctx, &path),
+            ProfileAction::MergeCh { path, crn } => commands::profile::merge_ch(ctx, &path, &crn),
+        },
         Commands::CompaniesHouse { action } => match action {
             CompaniesHouseAction::Lookup {
                 crn,

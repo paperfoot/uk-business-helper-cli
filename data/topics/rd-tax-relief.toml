@@ -1,6 +1,7 @@
 slug = "rd-tax-relief"
 title = "R&D Tax Relief (merged RDEC + ERIS)"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "For accounting periods beginning on or after 1 April 2024, the merged R&D expenditure credit (RDEC) and Enhanced R&D Intensive Support (ERIS) replace the old SME and large-company schemes. Loss-making R&D-intensive SMEs (≥30% R&D intensity) get the more generous ERIS route."
 when_to_use = "Any UK company spending on activities that seek an advance in science or technology by resolving scientific or technological uncertainty."
 
@@ -175,3 +176,45 @@ query = "site:gov.uk R&D claim notification form deadline"
 verify = "Confirm pre-notification timing rules."
 
 decision_advice = "If the company is loss-making and R&D ≥ 30% of total expenditure, ERIS is materially better than merged RDEC. If the company is profitable or below the 30% intensity bar, claim under merged RDEC. Either way, lock in contemporaneous technical narratives — HMRC enquiries are now common and weak narratives are the #1 reason for claim reduction."
+
+# ── Machine-evaluable rules ─────────────────────────────────────────────────
+
+[[rule]]
+id = "rd.eris.intensity_threshold"
+description = "Company qualifies for ERIS only if R&D intensity ≥ 30% of total relevant expenditure."
+field = "company.rd_intensity_pct"
+op = "gte"
+value = 30
+unit = "percent"
+cite_idx = 0
+severity = "blocking"
+applies_when = "company.claims_eris == true"
+
+[[rule]]
+id = "rd.eris.is_loss_making"
+description = "ERIS payable credit only available to loss-making companies."
+field = "company.is_loss_making_for_tax"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+applies_when = "company.claims_eris == true"
+
+[[rule]]
+id = "rd.notification.deadline"
+description = "First-time / 3-year-gap claimants must file Claim Notification Form within 6 months of accounting period end."
+field = "claim.notification_filed_within_6m_of_period_end"
+op = "eq"
+value = true
+cite_idx = 2
+severity = "blocking"
+applies_when = "claim.is_first_time_or_3yr_gap == true"
+
+[[rule]]
+id = "rd.amendment.window"
+description = "CT600 amendment / R&D claim must be made within 2 years of accounting period end."
+field = "claim.within_2y_amendment_window"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"

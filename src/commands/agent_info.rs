@@ -95,6 +95,45 @@ pub fn run() {
                     { "name": "--run-search", "type": "bool", "default": false, "description": "If `search` is on PATH, run the queries and include results inline" }
                 ]
             },
+            "source check": {
+                "description": "Fetch each citation URL via GOV.UK Content API (or HTTP Last-Modified) and flag pages that have been updated since the topic's last_reviewed date. Use this BEFORE giving advice on a topic.",
+                "aliases": [],
+                "args": [],
+                "options": [
+                    { "name": "--topic", "type": "string", "required": false }
+                ]
+            },
+            "rules": {
+                "description": "List the machine-evaluable rules per topic (id, field, op, value, cite_url, severity). Foundation for `assess` (v0.3).",
+                "args": [],
+                "options": [
+                    { "name": "--topic", "type": "string", "required": false },
+                    { "name": "--severity", "type": "string", "required": false, "values": ["blocking", "warning", "info"] }
+                ]
+            },
+            "profile template": {
+                "description": "Emit a starter company.toml — the agent's persistent structured memory of the company, shareholders, rounds, and option grants",
+                "args": [],
+                "options": [
+                    { "name": "--out", "type": "string", "required": false, "description": "Write template to this path (otherwise stdout)" }
+                ]
+            },
+            "profile validate": {
+                "description": "Schema-check a company.toml and surface freshness warnings",
+                "args": [
+                    { "name": "path", "kind": "positional", "type": "string", "required": true }
+                ],
+                "options": []
+            },
+            "profile merge-ch": {
+                "description": "Merge Companies House public-data fields (profile, officers, PSCs) into a company.toml",
+                "args": [
+                    { "name": "path", "kind": "positional", "type": "string", "required": true }
+                ],
+                "options": [
+                    { "name": "--crn", "type": "string", "required": true }
+                ]
+            },
             "companies-house lookup": {
                 "description": "Look up a UK company by CRN — profile, officers, PSCs, optional filing history",
                 "aliases": ["ch lookup"],
@@ -156,13 +195,23 @@ pub fn run() {
         },
         "auto_json_when_piped": true,
         "data_freshness": {
-            "philosophy": "ukbiz embeds knowledge with a `last_reviewed` date per topic. UK rules shift with budgets and Finance Acts. Use `ukbiz freshness <topic>` to surface what to verify.",
+            "philosophy": "ukbiz embeds knowledge with a `last_reviewed` date and `version` per topic. UK rules shift with budgets and Finance Acts. The CLI offers two freshness mechanisms: `source check` (deterministic — compares each citation URL's public_updated_at against last_reviewed) and `freshness <topic> [--run-search]` (search-engine-driven sanity checks).",
             "verification_protocol": [
-                "1. Read the `last_reviewed` date in the topic.",
-                "2. Compare against today's date.",
-                "3. Run `ukbiz freshness <topic>` to see suggested searches.",
-                "4. Pair with the `search` CLI (or any other web search) to confirm thresholds are current.",
+                "1. Read the `last_reviewed` and `version` fields in the topic.",
+                "2. Run `ukbiz source check --topic <slug>` to detect any GOV.UK pages updated since last_reviewed.",
+                "3. If any drift, fetch the page and re-confirm the rule before advising.",
+                "4. Optional: `ukbiz freshness <topic> --run-search` to cross-check via the `search` CLI.",
                 "5. For anything material, link to the GOV.UK citation and have a human verify."
+            ]
+        },
+        "company_profile": {
+            "philosophy": "Each company should have a persistent company.toml that the agent treats as memory. Generated via `profile template`, populated with public data via `profile merge-ch`, and edited by hand for facts CH does not expose (cap-table %, gross assets, FTE, prior funding).",
+            "lifecycle": [
+                "1. `ukbiz profile template --out company.toml` (one-time)",
+                "2. `ukbiz profile merge-ch company.toml --crn <CRN>` (refresh CH fields anytime)",
+                "3. Edit the file by hand for the cap table and private financials.",
+                "4. `ukbiz profile validate company.toml` (run before relying on it)",
+                "5. (Future v0.3) `ukbiz assess <topic> --company company.toml` to evaluate rules deterministically."
             ]
         }
     });

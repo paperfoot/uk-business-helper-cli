@@ -1,6 +1,7 @@
 slug = "eis"
 title = "Enterprise Investment Scheme (EIS)"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "EIS is the follow-on equity scheme after SEIS. Larger raises (up to £5m/year, £12m lifetime, higher for Knowledge Intensive Companies), wider eligibility envelope, but cannot be issued before SEIS shares if SEIS is also intended."
 when_to_use = "Series A or later equity round, OR follow-on from SEIS, in a UK company that meets EIS limits."
 
@@ -217,3 +218,85 @@ query = "site:gov.uk EIS Knowledge Intensive Company definition"
 verify = "Confirm KIC criteria for higher limits."
 
 decision_advice = "Use EIS after SEIS is exhausted, OR alone if SEIS is not viable (eg trade older than 3 years, prior EIS/VCT money, gross assets >£350k). If raising both, sequence the share issues carefully — SEIS issue dates must precede EIS issue dates. Apply for EIS advance assurance separately."
+
+# ── Machine-evaluable rules ─────────────────────────────────────────────────
+
+[[rule]]
+id = "eis.company.fte_pre_issue"
+description = "Fewer than 250 FTE employees pre-issue (500 for KIC)."
+field = "company.fte_employees"
+op = "lt"
+value = 250
+unit = "headcount"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "eis.company.gross_assets_pre"
+description = "Gross assets immediately before EIS investment ≤ £30m."
+field = "company.gross_assets_gbp"
+op = "lte"
+value = 30000000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "eis.company.first_commercial_sale_window"
+description = "Within 7 years of first commercial sale (10 years for KIC)."
+field = "company.years_since_first_sale"
+op = "lte"
+value = 7
+unit = "years"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "eis.company.annual_funding_cap"
+description = "Annual EIS+SEIS+VCT+other risk-capital funding ≤ £5m (£10m KIC)."
+field = "round.annual_risk_capital_used_gbp"
+op = "lte"
+value = 5000000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "eis.company.lifetime_funding_cap"
+description = "Lifetime EIS funding ≤ £12m (£20m KIC)."
+field = "company.lifetime_eis_raised_gbp"
+op = "lte"
+value = 12000000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "eis.sequencing.no_eis_before_seis"
+description = "If SEIS is intended, all SEIS share issues must precede the first EIS share issue."
+field = "round.eis_issued_before_intended_seis"
+op = "eq"
+value = false
+cite_idx = 0
+severity = "blocking"
+applies_when = "round.scheme == 'eis' && company.intends_seis == true"
+
+[[rule]]
+id = "eis.shares.fully_paid_in_cash"
+description = "EIS shares must be fully paid for in cash at issue."
+field = "round.fully_paid_in_cash"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+applies_when = "round.scheme == 'eis'"
+
+[[rule]]
+id = "eis.shares.full_risk_ordinary"
+description = "EIS shares must be full-risk ordinary, not redeemable, no risk-reducing arrangements."
+field = "round.share_class_full_risk_ordinary"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+applies_when = "round.scheme == 'eis'"

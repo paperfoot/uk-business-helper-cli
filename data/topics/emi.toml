@@ -1,6 +1,7 @@
 slug = "emi"
 title = "Enterprise Management Incentives (EMI) share options"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "EMI is the UK's most generous tax-advantaged employee share option scheme for SMEs. Options up to £250,000 per employee over 3 years, with no Income Tax or NIC at exercise if granted at market value, and 10% Business Asset Disposal Relief CGT on sale."
 when_to_use = "Granting share options to employees (and certain directors who work ≥ 25 hours/week or 75% of working time) of a qualifying SME."
 
@@ -194,3 +195,73 @@ query = "site:gov.uk EMI annual return ERS deadline 6 July"
 verify = "Confirm annual return deadline still 6 July."
 
 decision_advice = "Set up the EMI scheme BEFORE the first meaningful funding round if possible — share value (and therefore strike price) typically jumps on closing, eroding option upside. Get HMRC AMV agreement for every grant batch. Don't grant options to contractors; use unapproved options or growth shares for them instead."
+
+# ── Machine-evaluable rules ─────────────────────────────────────────────────
+
+[[rule]]
+id = "emi.company.gross_assets"
+description = "Company gross assets ≤ £120m (raised from £30m on 6 Apr 2026 — re-verify)."
+field = "company.gross_assets_gbp"
+op = "lte"
+value = 120000000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "emi.company.fte_count"
+description = "Company has fewer than 500 FTE employees (raised from 250 on 6 Apr 2026 — re-verify)."
+field = "company.fte_employees"
+op = "lt"
+value = 500
+unit = "headcount"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "emi.option.per_employee_unexercised"
+description = "Per-employee unexercised EMI options ≤ £250,000 over rolling 3 years."
+field = "option.per_employee_unexercised_gbp"
+op = "lte"
+value = 250000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "emi.option.per_company_total"
+description = "Per-company total unexercised EMI options ≤ £3m."
+field = "option.per_company_total_unexercised_gbp"
+op = "lte"
+value = 3000000
+unit = "GBP"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "emi.employee.material_interest"
+description = "Employee must not have a material interest >30% before grant."
+field = "employee.material_interest_pct"
+op = "lt"
+value = 30
+unit = "percent"
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "emi.employee.working_time"
+description = "Employee works ≥ 25 hours/week OR ≥ 75% of working time on the company."
+field = "employee.satisfies_working_time_test"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"
+
+[[rule]]
+id = "emi.notification.deadline_observed"
+description = "Grant notified to HMRC by 6 July following end of tax year of grant."
+field = "option.notified_within_deadline"
+op = "eq"
+value = true
+cite_idx = 0
+severity = "blocking"

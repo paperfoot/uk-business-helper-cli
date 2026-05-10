@@ -1,6 +1,7 @@
 slug = "fundraising"
 title = "UK startup fundraising — instruments, sequencing, paperwork"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "Practical guide to early-stage UK fundraising: SEIS/EIS sequencing, ASA vs SAFE vs convertible note, term sheet basics, due diligence pack, and choice of platform (direct, fund, crowd, accelerator)."
 when_to_use = "Planning a fundraise, drafting a term sheet, or comparing instruments before issuing equity."
 

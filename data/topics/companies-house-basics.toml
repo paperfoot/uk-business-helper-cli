@@ -1,6 +1,7 @@
 slug = "companies-house-basics"
 title = "Companies House — incorporation, filings, PSC, directors"
 last_reviewed = "2026-05-09"
+version = "1.0.0"
 summary = "Companies House is the UK registrar. Incorporation is fast and cheap, but ongoing filings (confirmation statement, accounts, PSC, director changes, share issues) have hard deadlines and criminal/civil penalties for default."
 when_to_use = "Anything involving company incorporation, register changes, statutory filings, or director/shareholder/PSC management."
 
