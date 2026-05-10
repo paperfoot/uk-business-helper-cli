@@ -53,11 +53,11 @@ impl Default for UpdateConfig {
         Self {
             enabled: true,
             install_source: "auto".into(),
-            owner: "199-biotechnologies".into(),
+            owner: "paperfoot".into(),
             repo: "uk-business-helper-cli".into(),
             crate_name: env!("CARGO_PKG_NAME").into(),
             formula: env!("CARGO_PKG_NAME").into(),
-            tap: "199-biotechnologies/tap".into(),
+            tap: "".into(),
         }
     }
 }

@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "Agent-friendly guidance CLI for UK startup matters: SEIS, EIS, R&D relief, EMI, share issues, Companies House"
 license = "MIT"
-repository = "https://github.com/199-biotechnologies/uk-business-helper-cli"
+repository = "https://github.com/paperfoot/uk-business-helper-cli"
 
 [[bin]]
 name = "ukbiz"
